@@ -1110,13 +1110,15 @@ button {
 .indicador {
   flex: none;
   width: 135px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  gap: 2px;
   text-align: left;
-  padding: 8px;
-  border-radius: 8px;
-  background: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f7f3ee;
 }
 
 .indicador__cabecera {
@@ -1160,14 +1162,17 @@ button {
 }
 
 .indicador__etiqueta {
-  font-size: 14px;
-  line-height: 19px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: #55575e;
   white-space: nowrap;
 }
 
 .indicador__valor {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
 }
 
 .pie {
