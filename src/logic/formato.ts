@@ -1,6 +1,6 @@
 import { campanaDe } from '../data/calendario'
 
-/** Monto en soles: "S/42,300". */
+/** Monto en soles, como en los prototipos: "S/1,700". */
 export function dinero(monto: number): string {
   return 'S/' + Math.round(monto).toLocaleString('en-US')
 }

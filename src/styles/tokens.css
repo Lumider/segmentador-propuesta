@@ -86,6 +86,16 @@
   --tag-brand-content: var(--fry-f-color-tag-business-brand-content, #a83c18);
   --tag-brand-border: var(--fry-f-color-tag-business-brand-border, #e67b52);
 
+  --banner-success-bg: var(--fry-f-color-banner-success-background, #e5f8f8);
+  --banner-success-content: var(--fry-f-color-banner-success-content, #0f2626);
+  --banner-success-border: var(--fry-f-color-banner-success-border, #407d7d);
+  --banner-warning-bg: var(--fry-f-color-banner-warning-background, #fff1e1);
+  --banner-warning-content: var(--fry-f-color-banner-warning-content, #311d00);
+  --banner-warning-border: var(--fry-f-color-banner-warning-border, #9b6400);
+  --banner-danger-bg: var(--fry-f-color-banner-danger-background, #ffefef);
+  --banner-danger-content: var(--fry-f-color-banner-danger-content, #430610);
+  --banner-danger-border: var(--fry-f-color-banner-danger-border, #c03a4a);
+
   /* ---------- Espaciado ---------- */
   --space-xs: var(--fry-s-spacing-xs, 2px);
   --space-s: var(--fry-s-spacing-s, 4px);
@@ -115,7 +125,8 @@
   --control-l: var(--fry-s-sizing-controls-l, 48px);
 
   /* ---------- Tipografía ---------- */
-  --font-family: var(--fry-s-font-family-primary, 'Maison Neue'), 'Maison Neue', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  /* Maison Neue (la de FrYDA y los prototipos), cargada desde fonts.css del CDN: Book 400 y Demi 600. */
+  --font-family: 'Maison Neue', 'Helvetica Neue', Arial, sans-serif;
   --weight-book: 400;
   --weight-demi: 600;
   --letter-spacing: 0.2px;

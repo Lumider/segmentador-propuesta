@@ -407,47 +407,61 @@ button {
   box-shadow: var(--shadow-2);
 }
 
-.card__cabecera {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: var(--space-xl);
-  min-height: 64px;
-  padding: var(--space-xl) var(--space-2xl);
-  border-radius: var(--radius-xl);
-  text-align: left;
-}
-
-.semaforo {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: var(--radius-pill);
-}
-
-.semaforo--A { background: var(--status-completed); }
-.semaforo--B,
-.semaforo--C { background: var(--status-risk); }
-.semaforo--D { background: var(--status-blocked); }
-
-.card__identidad {
-  flex: 1;
-  min-width: 0;
+.card__cuerpo {
   display: flex;
   flex-direction: column;
-  gap: var(--space-s);
+  gap: var(--space-xl);
+  padding: var(--space-3xl) var(--space-3xl) var(--space-2xl);
 }
 
-.card__nombre {
+.card__nivel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.card__relacion {
+  flex: 0 1 auto;
+  min-width: 0;
+  color: var(--content-neutral-strong);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.card__badges {
+.card__nivel .badge {
+  flex: none;
+}
+
+.card__titulo {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-s);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  margin-top: calc(-1 * var(--space-s));
+}
+
+/* Banner de FrYDA: borde izquierdo de 4 px y texto Demi */
+.banner {
+  padding: var(--space-m) var(--space-xl);
+  border-left: 4px solid;
+  border-radius: var(--radius-s);
+}
+
+.banner--success { background: var(--banner-success-bg); color: var(--banner-success-content); border-color: var(--banner-success-border); }
+.banner--warning { background: var(--banner-warning-bg); color: var(--banner-warning-content); border-color: var(--banner-warning-border); }
+.banner--danger { background: var(--banner-danger-bg); color: var(--banner-danger-content); border-color: var(--banner-danger-border); }
+
+/* Accordion "Ver avance" */
+.card__acordeon {
+  width: calc(100% - 2 * var(--space-2xl));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 var(--space-2xl);
+  padding: var(--space-2xl) var(--space-s);
+  border-top: var(--border-s) solid var(--border-neutral-subtle);
+  text-align: left;
 }
 
 .card__chevron {
@@ -481,15 +495,7 @@ button {
   flex-direction: column;
   gap: var(--space-2xl);
   margin: 0 var(--space-2xl);
-  padding: var(--space-2xl) 0;
-  border-top: var(--border-s) solid var(--border-neutral-subtle);
-}
-
-.card__cuadrante {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-m) var(--space-xl);
+  padding: 0 var(--space-s) var(--space-3xl);
 }
 
 .card__datos {
