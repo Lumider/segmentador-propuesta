@@ -1,0 +1,151 @@
+/*
+ * Tokens de FrYDA v1.0 (Foundations). Cada alias apunta a la variable oficial (--fry-s-* semántica,
+ * --fry-f-* funcional de componente) y lleva como respaldo el valor exacto del Figma.
+ * Regla: los componentes solo usan estos alias, nunca un hex suelto.
+ */
+:root {
+  /* ---------- Color · contenido ---------- */
+  --content-neutral-strong: var(--fry-s-color-content-neutral-strong, #1c1f28);
+  --content-neutral-base: var(--fry-s-color-content-neutral-base, #575b66);
+  --content-neutral-mid: var(--fry-s-color-content-neutral-mid, #6e727c);
+  --content-neutral-subtle: var(--fry-s-color-content-neutral-subtle, #858993);
+  --content-neutral-inverse: var(--fry-s-color-content-neutral-inverse, #ffffff);
+  --content-action-ghost: var(--fry-s-color-content-action-ghost-default, #c94e22);
+  --content-action-link: var(--fry-s-color-content-action-link-default, #1c1f28);
+  --content-action-link-hover: var(--fry-s-color-content-action-link-hover, #575b66);
+  --content-state-active: var(--fry-s-color-content-state-active-default, #c94e22);
+  --content-feedback-info-base: var(--fry-s-color-content-feedback-info-base, #005dae);
+
+  /* ---------- Color · superficie ---------- */
+  --surface-neutral-base: var(--fry-s-color-surface-neutral-base, #ffffff);
+  --surface-neutral-subtle: var(--fry-s-color-surface-neutral-subtle, #e6e8ec);
+  --surface-informative-subtle: var(--fry-s-color-surface-informative-subtle, #f5f3ef);
+  --surface-informative-soft: var(--fry-s-color-surface-informative-soft, #eae8df);
+  --surface-informative-base: var(--fry-s-color-surface-informative-base, #e3e0d5);
+  --surface-overlay-40: var(--fry-s-color-surface-overlay-neutral-40\%, rgba(28, 31, 40, 0.4));
+  --surface-announcement: var(--fry-s-color-surface-system-announcement, #ecf4ff);
+  --surface-feedback-danger: var(--fry-s-color-surface-feedback-danger-base, #ffefef);
+  --surface-feedback-info: var(--fry-s-color-surface-feedback-info-base, #ecf4ff);
+  --surface-status-brand-soft: var(--fry-s-color-surface-status-brand-soft, #fde4da);
+
+  /* ---------- Color · borde ---------- */
+  --border-neutral-strong: var(--fry-s-color-border-neutral-strong, #1c1f28);
+  --border-neutral-base: var(--fry-s-color-border-neutral-base, #575b66);
+  --border-neutral-soft: var(--fry-s-color-border-neutral-soft, #a1a5ae);
+  --border-neutral-subtle: var(--fry-s-color-border-neutral-subtle, #e6e8ec);
+  --border-focus: var(--fry-s-color-border-system-focus, #0071d0);
+
+  /* ---------- Color · estado (semáforo del cuadrante) ---------- */
+  --status-completed: var(--fry-s-color-surface-status-completed-solid, #346867);
+  --status-risk: var(--fry-s-color-content-feedback-warning-subtle, #ce8700);
+  --status-blocked: var(--fry-s-color-surface-status-blocked-solid, #a4283a);
+  --status-new: var(--fry-s-color-content-feedback-info-subtle, #469bf7);
+
+  /* ---------- Funcionales de componente ---------- */
+  --button-primary-bg: var(--fry-f-color-button-primary-default-default-background, #c94e22);
+  --button-primary-bg-hover: var(--fry-f-color-button-primary-default-hover-background, #a83c18);
+  --button-primary-bg-pressed: var(--fry-f-color-button-primary-default-pressed-background, #7a2e14);
+  --button-primary-content: var(--fry-f-color-button-primary-default-default-content, #ffffff);
+  --button-secondary-bg: var(--fry-f-color-button-secondary-default-default-background, #ffffff);
+  --button-secondary-bg-hover: var(--fry-f-color-button-secondary-default-hover-background, #e6e8ec);
+  --button-secondary-bg-pressed: var(--fry-f-color-button-secondary-default-pressed-background, #c4c7ce);
+  --button-secondary-content: var(--fry-f-color-button-secondary-default-default-content, #1c1f28);
+  --button-secondary-border: var(--fry-f-color-button-secondary-default-default-border, #1c1f28);
+
+  --chip-bg: var(--fry-f-color-chip-unselected-default-background, #ffffff);
+  --chip-content: var(--fry-f-color-chip-unselected-default-content, #1c1f28);
+  --chip-border: var(--fry-f-color-chip-unselected-default-border, #1c1f28);
+  --chip-selected-bg: var(--fry-f-color-chip-selected-default-background, #1c1f28);
+  --chip-selected-content: var(--fry-f-color-chip-selected-default-content, #ffffff);
+
+  --card-bg: var(--fry-f-color-card-default-background, #ffffff);
+  --card-border: var(--fry-f-color-card-default-border-unselected, #a1a5ae);
+  --card-border-selected: var(--fry-f-color-card-default-border-selected, #1c1f28);
+
+  --progress-bg: var(--fry-f-color-progressbar-default-background, #eae8df);
+  --progress-border: var(--fry-f-color-progressbar-default-border, #a1a5ae);
+  --progress-content: var(--fry-f-color-progressbar-default-content, #c94e22);
+  --progress-success: var(--fry-f-color-progressbar-success-content, #346867);
+
+  --tag-neutral-bg: var(--fry-f-color-tag-business-neutral-background, #e6e8ec);
+  --tag-neutral-content: var(--fry-f-color-tag-business-neutral-content, #2c2f39);
+  --tag-neutral-border: var(--fry-f-color-tag-business-neutral-border, #858993);
+  --tag-success-bg: var(--fry-f-color-tag-business-success-background, #c6eeed);
+  --tag-success-content: var(--fry-f-color-tag-business-success-content, #1b3c3b);
+  --tag-success-border: var(--fry-f-color-tag-business-success-border, #57a8a7);
+  --tag-warning-bg: var(--fry-f-color-tag-business-warning-background, #fff1e1);
+  --tag-warning-content: var(--fry-f-color-tag-business-warning-content, #4b2e00);
+  --tag-warning-border: var(--fry-f-color-tag-business-warning-border, #ce8700);
+  --tag-danger-bg: var(--fry-f-color-tag-business-danger-background, #ffdada);
+  --tag-danger-content: var(--fry-f-color-tag-business-danger-content, #650c1d);
+  --tag-danger-border: var(--fry-f-color-tag-business-danger-border, #ea6972);
+  --tag-info-bg: var(--fry-f-color-tag-business-info-background, #d3e7ff);
+  --tag-info-content: var(--fry-f-color-tag-business-info-content, #003567);
+  --tag-info-border: var(--fry-f-color-tag-business-info-border, #469bf7);
+  --tag-brand-bg: var(--fry-f-color-tag-business-brand-background, #fde4da);
+  --tag-brand-content: var(--fry-f-color-tag-business-brand-content, #a83c18);
+  --tag-brand-border: var(--fry-f-color-tag-business-brand-border, #e67b52);
+
+  /* ---------- Espaciado ---------- */
+  --space-xs: var(--fry-s-spacing-xs, 2px);
+  --space-s: var(--fry-s-spacing-s, 4px);
+  --space-m: var(--fry-s-spacing-m, 8px);
+  --space-l: var(--fry-s-spacing-l, 10px);
+  --space-xl: var(--fry-s-spacing-xl, 12px);
+  --space-2xl: var(--fry-s-spacing-2xl, 16px);
+  --space-3xl: var(--fry-s-spacing-3xl, 24px);
+  --space-4xl: var(--fry-s-spacing-4xl, 32px);
+  --space-5xl: var(--fry-s-spacing-5xl, 40px);
+  --space-6xl: var(--fry-s-spacing-6xl, 48px);
+  --space-10xl: var(--fry-s-spacing-10xl, 96px);
+
+  /* ---------- Bordes ---------- */
+  --radius-s: var(--fry-s-border-radius-s, 4px);
+  --radius-m: var(--fry-s-border-radius-m, 8px);
+  --radius-l: var(--fry-s-border-radius-l, 12px);
+  --radius-xl: var(--fry-s-border-radius-xl, 16px);
+  --radius-2xl: var(--fry-s-border-radius-2xl, 24px);
+  --radius-pill: var(--fry-s-border-radius-pill, 9999px);
+  --border-s: var(--fry-s-border-width-s, 1px);
+  --border-m: var(--fry-s-border-width-m, 2px);
+
+  /* ---------- Tamaños de control ---------- */
+  --control-s: var(--fry-s-sizing-controls-s, 32px);
+  --control-m: var(--fry-s-sizing-controls-m, 40px);
+  --control-l: var(--fry-s-sizing-controls-l, 48px);
+
+  /* ---------- Tipografía ---------- */
+  --font-family: var(--fry-s-font-family-primary, 'Maison Neue'), 'Maison Neue', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --weight-book: 400;
+  --weight-demi: 600;
+  --letter-spacing: 0.2px;
+
+  /* ---------- Sombras (Shadow / Level 1–3 y Focused) ---------- */
+  --shadow-1: 0 1px 4px rgba(28, 31, 40, 0.1);
+  --shadow-2: 0 4px 8px rgba(28, 31, 40, 0.1);
+  --shadow-3: 0 4px 12px rgba(28, 31, 40, 0.1);
+  --shadow-focus: 0 0 0 4px var(--border-focus);
+
+  /* ---------- Movimiento ---------- */
+  --motion-fast: 150ms;
+  --motion-base: 240ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}
+
+/* ---------- Estilos de texto (text_style/*) ---------- */
+.title-l-demi { font-size: 24px; line-height: 32px; font-weight: var(--weight-demi); }
+.title-m-demi { font-size: 20px; line-height: 28px; font-weight: var(--weight-demi); }
+.title-s-demi { font-size: 18px; line-height: 24px; font-weight: var(--weight-demi); }
+.body-m-demi { font-size: 16px; line-height: 24px; font-weight: var(--weight-demi); }
+.body-m-book { font-size: 16px; line-height: 24px; font-weight: var(--weight-book); }
+.body-s-demi { font-size: 14px; line-height: 20px; font-weight: var(--weight-demi); }
+.body-s-book { font-size: 14px; line-height: 20px; font-weight: var(--weight-book); }
+.caption-demi { font-size: 12px; line-height: 16px; font-weight: var(--weight-demi); }
+.caption-book { font-size: 12px; line-height: 16px; font-weight: var(--weight-book); }
