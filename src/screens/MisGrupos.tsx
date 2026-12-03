@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SEGMENTOS } from '../data/directoras'
 import { CardDirectora } from '../components/CardDirectora'
 import { Boton, Buscador, ChipAplicado, ChipFiltro, Enlace } from '../components/Controles'
@@ -22,6 +22,14 @@ export function MisGrupos({ dir, abierta, setAbierta, onVerComo }: Props) {
   const [filtrando, setFiltrando] = useState(false)
   const { todas, visibles, aplicados } = dir
   const n = visibles.length
+  const filaSegmentos = useRef<HTMLDivElement>(null)
+
+  // Si se llega con un segmento activo (desde el Inicio), la fila de chips lo muestra completo.
+  useEffect(() => {
+    const fila = filaSegmentos.current
+    const chip = fila?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    if (fila && chip) fila.scrollTo({ left: chip.offsetLeft - fila.offsetLeft - 24, behavior: 'smooth' })
+  }, [dir.segmentos])
 
   return (
     <main className="pantalla">
@@ -44,7 +52,7 @@ export function MisGrupos({ dir, abierta, setAbierta, onVerComo }: Props) {
               </button>
             </div>
 
-            <div className="segmentos" role="group" aria-label="Segmentos">
+            <div className="segmentos" role="group" aria-label="Segmentos" ref={filaSegmentos}>
               {SEGMENTOS.map((s) => (
                 <ChipFiltro
                   key={s.id}

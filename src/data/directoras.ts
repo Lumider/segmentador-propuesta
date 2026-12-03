@@ -34,6 +34,9 @@ export interface Metas {
   retenidas: Meta
 }
 
+/** BDM que usa la propuesta (datos de ejemplo). */
+export const BDM = { nombre: 'Allison', apellido: 'Paredes', coordinacion: 'Coordinación Lima Norte', codigo: '1100457823' }
+
 /**
  * Los 3 segmentos de la metodología, al mismo nivel y combinables por intersección.
  * Etiquetas tal como las define el documento de la metodología.

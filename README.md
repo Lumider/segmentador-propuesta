@@ -13,10 +13,13 @@ npm run dev
 
 ## Qué se puede probar
 
+- **Inicio de la BDM**: saludo, accesos rápidos, indicadores de su coordinación (calculados con las mismas directoras) y "Para enfocarte esta semana": cada segmento abre Mis Grupos ya filtrado.
+- **Menú** (arriba a la izquierda) y **barra inferior**: Inicio y Mis Grupos navegan; el resto avisa que no forma parte de la propuesta.
+
 - **Buscar** por nombre o código: la lista se filtra al escribir.
 - **Segmentos** (Nuevas Directoras < 2 años, Cuadrante D, Potenciales Formadoras): se combinan y la lista muestra la intersección. El número de cada chip anticipa cuántas quedan.
 - **Filtrar**: hoja inferior con Status, Cuadrante, Enganche PAR y Líder Poderosa. Se aplican al confirmar y el botón dice cuántas quedan. Los filtros aplicados se quitan desde su chip.
-- **Card** (formato de la documentación BDM): "SNR | Hija de…" y el **nombre subrayado**: al tocarlo se entra a su vista (impostación). **Ver avance** despliega (una a la vez) Enganche PAR, Líder Poderosa y metas de la campaña.
+- **Card** (formato de la documentación BDM): "SNR | Hija de…" (con "Nueva" si aplica) y el **nombre subrayado**: al tocarlo se entra a su vista (impostación). **Ver avance** despliega (una a la vez) Enganche PAR, Líder Poderosa y metas de la campaña.
 - **Entrar como**: vista de solo lectura con la barra de impostación. Al salir, la lista vuelve igual (scroll y card abierta).
 - Estado sin directoras: agregar `?estado=sin-directoras` a la URL.
 

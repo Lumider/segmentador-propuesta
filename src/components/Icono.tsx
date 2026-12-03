@@ -4,6 +4,8 @@ const RUTAS = {
   cerrar: <path d="M6 6l12 12M18 6L6 18" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   'chevron-abajo': <path d="M6 9.5l6 6 6-6" />,
+  'chevron-derecha': <path d="M9.5 6l6 6-6 6" />,
+  menu: <path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />,
   'flecha-derecha': <path d="M4.5 12h15M13.5 6l6 6-6 6" />,
   intercambiar: <path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" />,
   info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></>,

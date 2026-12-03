@@ -49,7 +49,6 @@ export function CardDirectora({ d, abierta, onAlternar, onVerComo }: Props) {
             {d.estatus} | {d.relacion} de {d.de}
           </span>
           {d.nueva && <Badge intent="neutral">Nueva</Badge>}
-          {d.potencialFormadora && <Badge intent="brand">P. Formadora</Badge>}
         </div>
         <div className="card__titulo">
           <h2 className="body-m-demi">
