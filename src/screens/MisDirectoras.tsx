@@ -15,11 +15,11 @@ interface Props {
 }
 
 /**
- * Mis Líderes de la BDM: segmentador de las directoras de su coordinación.
+ * Mis Directoras de la BDM: segmentador de las directoras de su coordinación.
  * Cabecera con el patrón Header-Cuadrante de FrYDA (corte, título, descripción, buscador + Filtrar,
  * filtros aplicados) y debajo la lista de cards desplegables. Una sola card abierta a la vez.
  */
-export function MisLideres({ dir, abierta, setAbierta, onVerComo }: Props) {
+export function MisDirectoras({ dir, abierta, setAbierta, onVerComo }: Props) {
   const [filtrando, setFiltrando] = useState(false)
   const { todas, visibles, aplicados } = dir
   const n = visibles.length
@@ -40,7 +40,7 @@ export function MisLideres({ dir, abierta, setAbierta, onVerComo }: Props) {
         <p className="caption-book cabecera__corte">
           {corte()} <span className="etiqueta-demo">Propuesta {propuesta}</span>
         </p>
-        <h1 className="title-l-demi">Mis Líderes</h1>
+        <h1 className="title-l-demi">Mis Directoras</h1>
         <p className="body-s-book cabecera__descripcion">
           {todas.length > 0
             ? `Las ${todas.length} directoras de tu coordinación. Toca una para ver su detalle.`

@@ -2,15 +2,15 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { BarraApp, Snackbar } from './components/BarraApp'
 import { useDirectorio } from './logic/directorio'
 import { Inicio } from './screens/Inicio'
-import { MisLideres } from './screens/MisLideres'
+import { MisDirectoras } from './screens/MisDirectoras'
 import { VistaDirectora } from './screens/VistaDirectora'
 
-/** Rutas con hash para que funcione en GitHub Pages: #/ (Inicio), #/mis-lideres y #/como/<código>. */
-export type Ruta = '/' | '/mis-lideres' | `/como/${string}`
+/** Rutas con hash para que funcione en GitHub Pages: #/ (Inicio), #/mis-directoras y #/como/<código>. */
+export type Ruta = '/' | '/mis-directoras' | `/como/${string}`
 
 function leerRuta(): Ruta {
   const r = window.location.hash.replace(/^#/, '')
-  if (r === '/mis-lideres' || r.startsWith('/como/')) return r as Ruta
+  if (r === '/mis-directoras' || r.startsWith('/como/')) return r as Ruta
   return '/'
 }
 
@@ -32,7 +32,7 @@ export function App() {
 
   // Al volver de la vista de una directora, la lista queda donde estaba y con la misma card abierta.
   useLayoutEffect(() => {
-    const volviendo = anterior.current.startsWith('/como/') && ruta === '/mis-lideres'
+    const volviendo = anterior.current.startsWith('/como/') && ruta === '/mis-directoras'
     window.scrollTo(0, volviendo ? scrollLista.current : 0)
     anterior.current = ruta
   }, [ruta])
@@ -53,14 +53,14 @@ export function App() {
   return (
     <div className="app">
       {enVista ? (
-        <VistaDirectora codigo={ruta.slice('/como/'.length)} onSalir={() => ir('/mis-lideres')} />
+        <VistaDirectora codigo={ruta.slice('/como/'.length)} onSalir={() => ir('/mis-directoras')} />
       ) : (
         <>
           <BarraApp ir={ir} />
           {ruta === '/' ? (
             <Inicio avisar={avisar} />
           ) : (
-            <MisLideres
+            <MisDirectoras
               dir={dir}
               abierta={abierta}
               setAbierta={setAbierta}

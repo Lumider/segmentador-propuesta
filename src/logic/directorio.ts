@@ -81,7 +81,7 @@ export function useDirectorio(sinDirectoras = false) {
     hayCriterios,
     alternarSegmento: (id: SegmentoId) => setSegmentos((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])),
     quitarFiltro: (grupo: keyof Filtros, valor: string) => setFiltros((f) => ({ ...f, [grupo]: f[grupo].filter((v) => v !== valor) })),
-    /** Desde el Inicio: abre Mis Líderes con solo ese segmento activo. */
+    /** Desde el Inicio: abre Mis Directoras con solo ese segmento activo. */
     elegirSegmento: (id: SegmentoId) => {
       setSegmentos([id])
       setFiltros(SIN_FILTROS)

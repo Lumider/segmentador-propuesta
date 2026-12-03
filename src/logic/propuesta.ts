@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-/** Propuestas de Mis Líderes que se comparan. Se eligen en el menú hamburguesa. */
+/** Propuestas de Mis Directoras que se comparan. Se eligen en el menú hamburguesa. */
 export const PROPUESTAS = [
   { id: 'A', titulo: 'Propuesta A', detalle: 'Cards con "Ver avance" desplegable' },
   { id: 'B', titulo: 'Propuesta B', detalle: 'Lista compacta: toca la fila para ver su detalle' },

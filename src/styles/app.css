@@ -465,8 +465,19 @@ button {
   text-align: left;
 }
 
-.fila__nombre {
+.fila__texto {
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.fila__texto .card__relacion {
+  color: var(--content-neutral-base);
+}
+
+.fila__nombre {
   min-width: 0;
   display: flex;
   align-items: center;
@@ -488,11 +499,6 @@ button {
   margin: 0 var(--space-2xl);
   padding: var(--space-2xl) 0 var(--space-2xl);
   border-top: var(--border-s) solid var(--border-neutral-subtle);
-}
-
-.fila__interior .card__relacion {
-  margin-bottom: calc(-1 * var(--space-m));
-  color: var(--content-neutral-base);
 }
 
 /* Banner de FrYDA: borde izquierdo de 4 px y texto Demi */
@@ -588,13 +594,13 @@ button {
 .poderosa--en-camino { color: var(--tag-warning-content); }
 .poderosa--no-proyecta { color: var(--content-neutral-base); }
 
-.card__metas {
+.card__medallas {
   padding: var(--space-2xl);
   border-radius: var(--radius-l);
   background: var(--surface-informative-subtle);
 }
 
-.card__metas ul {
+.card__medallas ul {
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
@@ -605,29 +611,25 @@ button {
   color: var(--content-neutral-subtle);
 }
 
-.meta {
+.medalla {
   display: flex;
   flex-direction: column;
   gap: var(--space-s);
 }
 
-.meta__fila {
+.medalla__fila {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-m);
 }
 
-.meta__etiqueta {
+.medalla__etiqueta {
   color: var(--content-neutral-base);
 }
 
-.meta__valor {
-  white-space: nowrap;
-}
-
-.meta__valor .caption-book {
-  color: var(--content-neutral-subtle);
+.medalla__fila .badge {
+  flex: none;
 }
 
 /* ---------- Business Progress bar ---------- */

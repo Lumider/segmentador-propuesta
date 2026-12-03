@@ -1,6 +1,6 @@
 import type { Directora } from '../data/directoras'
 import { TEXTO_PODEROSA } from '../data/directoras'
-import { dinero } from '../logic/formato'
+import { campanasCerradas, CAMPANAS_ANIO, medallaProyectada, REQUISITO_MEDALLA, type Medalla } from '../logic/medallas'
 import { BarraProgreso, Badge, Boton, Tag, type IntentTag } from './Controles'
 import { Estrella, Icono } from './Icono'
 
@@ -15,7 +15,8 @@ export const LECTURA_CUADRANTE: Record<Directora['cuadrante'], string> = {
   D: 'Le faltan MRM y primeros pedidos',
 }
 
-const avance = (real: number, meta: number) => (meta ? Math.round((real / meta) * 100) : 0)
+/** Color de cada medalla con los intents del Tag Business: Oro warning (dorado) · Plata info · Bronce brand. */
+const INTENT_MEDALLA: Record<Medalla, IntentTag> = { Oro: 'warning', Plata: 'info', Bronce: 'brand' }
 
 interface Props {
   d: Directora
@@ -28,7 +29,7 @@ interface Props {
  * Card de directora con el formato de la documentación BDM:
  *   SNR | Hija de Gabriela M.
  *   Nombre Apellido (subrayado: al tocarlo se entra a su vista, impostación)
- *   Ver avance ⌄  → PAR, Líder Poderosa y metas de la campaña.
+ *   Ver avance ⌄  → PAR, Líder Poderosa y medallas de gestión.
  * Lo esencial queda siempre a la vista (patrón Accordion de FrYDA). Una sola abierta a la vez.
  */
 export function CardDirectora({ d, abierta, onAlternar, onVerComo }: Props) {
@@ -73,7 +74,9 @@ export function CardDirectora({ d, abierta, onAlternar, onVerComo }: Props) {
 
 /**
  * Propuesta B · fila compacta (como la Opción 5 de 4m-propuestas, sin semáforo ni tag Formadora):
+ *   SNR | Hija de Gabriela M.
  *   Nombre  [Nueva]              [A] ⌄
+ * El estatus y de quién es hija quedan a la vista sin desplegar, igual que en la Propuesta A.
  * Toda la fila despliega el detalle, sin un "Ver avance" aparte. Dentro está el botón para entrar a su vista.
  */
 export function FilaDirectora({ d, abierta, onAlternar, onVerComo }: Props) {
@@ -82,9 +85,14 @@ export function FilaDirectora({ d, abierta, onAlternar, onVerComo }: Props) {
   return (
     <li className={`card card--fila ${abierta ? 'card--abierta' : ''}`}>
       <button type="button" className="fila__cabecera" aria-expanded={abierta} aria-controls={panel} onClick={onAlternar}>
-        <span className="fila__nombre">
-          <b className="body-m-demi">{d.nombre}</b>
-          {d.nueva && <Badge intent="neutral">Nueva</Badge>}
+        <span className="fila__texto">
+          <span className="caption-book card__relacion">
+            {d.estatus} | {d.relacion} de {d.de}
+          </span>
+          <span className="fila__nombre">
+            <b className="body-m-demi">{d.nombre}</b>
+            {d.nueva && <Badge intent="neutral">Nueva</Badge>}
+          </span>
         </span>
         <Tag intent={INTENT_CUADRANTE[d.cuadrante]} cuadrado>
           <span aria-label={`Cuadrante ${d.cuadrante}`}>{d.cuadrante}</span>
@@ -95,9 +103,6 @@ export function FilaDirectora({ d, abierta, onAlternar, onVerComo }: Props) {
       <div className="card__panel" id={panel} role="region" aria-label={`Detalle de ${d.nombre}`} inert={!abierta}>
         <div className="card__panel-recorte">
           <div className="card__panel-interior fila__interior">
-            <p className="body-s-book card__relacion">
-              {d.estatus} | {d.relacion} de {d.de}
-            </p>
             <Detalle d={d} />
             <Boton texto={`Entrar como ${primerNombre}`} jerarquia="secundario" tamano="medium" icono="flecha-derecha" ancho onClick={onVerComo} />
           </div>
@@ -107,14 +112,12 @@ export function FilaDirectora({ d, abierta, onAlternar, onVerComo }: Props) {
   )
 }
 
-/** Detalle de la directora (igual en las dos propuestas): PAR, Líder Poderosa, metas y código. */
+/** Detalle de la directora (igual en las dos propuestas): PAR, Líder Poderosa, medallas de gestión y código. */
 function Detalle({ d }: { d: Directora }) {
-  const metas = [
-    { etiqueta: 'Venta GP', m: d.metas.ventaGP, dinero: true },
-    { etiqueta: 'Activas', m: d.metas.activas },
-    { etiqueta: 'Primeros pedidos (PPED)', m: d.metas.pped },
-    { etiqueta: 'Reactivas', m: d.metas.reactivas },
-    { etiqueta: 'Retenidas', m: d.metas.retenidas },
+  const cerradas = campanasCerradas()
+  const medallas = [
+    { etiqueta: 'Gestión de Grupo Personal', cumplidas: d.campanasCA, criterio: 'en Cuadrante A' },
+    { etiqueta: 'Gestión de Liderazgo', cumplidas: d.campanasLiderazgo, criterio: 'con 60 % de hijas en A' },
   ]
 
   return (
@@ -134,30 +137,46 @@ function Detalle({ d }: { d: Directora }) {
         </div>
       </dl>
 
-      <section className="card__metas" aria-label="Metas de la campaña">
-        <p className="body-s-demi">Metas de la campaña</p>
-        <p className="caption-book card__ayuda">Avance real vs. proyección</p>
+      <section className="card__medallas" aria-label="Medallas de gestión">
+        <p className="body-s-demi">Medallas de gestión</p>
+        <p className="caption-book card__ayuda">
+          Proyección al cierre del año · Oro {REQUISITO_MEDALLA.Oro}, Plata {REQUISITO_MEDALLA.Plata} y Bronce {REQUISITO_MEDALLA.Bronce} de {CAMPANAS_ANIO} campañas
+        </p>
         <ul>
-          {metas.map(({ etiqueta, m, dinero: esDinero }) => {
-            const real = esDinero ? dinero(m.real) : String(m.real)
-            const meta = esDinero ? dinero(m.meta) : String(m.meta)
-            return (
-              <li key={etiqueta} className="meta">
-                <span className="meta__fila">
-                  <span className="caption-book meta__etiqueta">{etiqueta}</span>
-                  <span className="meta__valor" aria-label={`${etiqueta}: ${real} de ${meta}`}>
-                    <span className="caption-demi">{real}</span>
-                    <span className="caption-book"> de {meta}</span>
+          {medallas.map(({ etiqueta, cumplidas, criterio }) => (
+            <li key={etiqueta} className="medalla">
+              <span className="medalla__fila">
+                <span className="caption-book medalla__etiqueta">{etiqueta}</span>
+                <MedallaProyectada cumplidas={cumplidas} cerradas={cerradas} />
+              </span>
+              {cumplidas === null ? (
+                <span className="caption-book card__ayuda">Todavía no tiene directoras directas a su cargo</span>
+              ) : (
+                <>
+                  <BarraProgreso valor={(cumplidas / CAMPANAS_ANIO) * 100} completa={cumplidas >= REQUISITO_MEDALLA.Bronce} />
+                  <span className="caption-book card__ayuda">
+                    {cumplidas} de {cerradas} campañas {criterio}
                   </span>
-                </span>
-                <BarraProgreso valor={avance(m.real, m.meta)} completa={m.real >= m.meta} />
-              </li>
-            )
-          })}
+                </>
+              )}
+            </li>
+          ))}
         </ul>
       </section>
 
       <p className="caption-book card__ayuda">Cód. {d.codigo} · {LECTURA_CUADRANTE[d.cuadrante]}</p>
     </>
+  )
+}
+
+/** Medalla que aún puede lograr, como Badge Business; "Sin medalla" cuando ya no alcanza el Bronce. */
+function MedallaProyectada({ cumplidas, cerradas }: { cumplidas: number | null; cerradas: number }) {
+  if (cumplidas === null) return <Badge intent="neutral">No aplica</Badge>
+  const medalla = medallaProyectada(cumplidas, cerradas)
+  if (!medalla) return <Badge intent="neutral">Sin medalla</Badge>
+  return (
+    <Badge intent={INTENT_MEDALLA[medalla]}>
+      <span aria-label={`Proyecta medalla de ${medalla}`}>{medalla}</span>
+    </Badge>
   )
 }
