@@ -1,4 +1,4 @@
-# Mis Grupos · Segmentador (propuesta final)
+# Mis Líderes · Segmentador (propuesta final)
 
 Propuesta navegable, **solo mobile**, del segmentador de directoras para la BDM. Es la versión pulida de la "Opción 5": buscador + Filtrar + segmentos combinables, con cards desplegables que muestran el detalle y las metas de cada directora. Sin backend: los datos son de ejemplo.
 
@@ -14,10 +14,9 @@ npm run dev
 ## Qué se puede probar
 
 - **Inicio de la BDM**: el mismo home de la demo [4m-propuestas](https://github.com/cielaramirez/4m-propuestas) con el perfil BDM: saludo con la campaña, accesos rápidos, "Mi Campaña" con las cifras de su coordinación y pie de página.
-- **Menú hamburguesa** (como en 4m-propuestas): elige entre las dos propuestas de Mis Grupos y abre Mis Grupos con la elegida. La elección se recuerda; también se puede fijar con `?propuesta=a` o `?propuesta=b` en la URL.
+- **Menú hamburguesa** (como en 4m-propuestas): elige entre las dos propuestas de Mis Líderes y abre Mis Líderes con la elegida. La elección se recuerda; también se puede fijar con `?propuesta=a` o `?propuesta=b` en la URL.
   - **Propuesta A**: cards con "SNR | Hija de…", nombre subrayado y "Ver avance" desplegable.
   - **Propuesta B**: lista compacta al estilo de la Opción 5 de 4m (sin semáforo ni tag Formadora): una fila por directora con nombre, "Nueva" y cuadrante. Al tocar la fila se despliega el detalle, sin "Ver avance" aparte; dentro está "Entrar como".
-- **Barra inferior**: Inicio y Mis Grupos navegan; el resto avisa que no forma parte de la propuesta.
 
 - **Buscar** por nombre o código: la lista se filtra al escribir.
 - **Segmentos** (Nuevas Directoras < 2 años, Cuadrante D, Potenciales Formadoras): se combinan y la lista muestra la intersección. El número de cada chip anticipa cuántas quedan.
@@ -40,7 +39,7 @@ Todo sale de **FrYDA v1.0 · Foundations**:
 src/
   data/        directoras de ejemplo (con metas) y calendario de campañas
   logic/       estado del segmentador y formatos
-  components/  controles FrYDA, card desplegable, hoja inferior, barra inferior
-  screens/     Mis Grupos y la vista "Entrar como"
+  components/  controles FrYDA, card desplegable, hoja inferior y barra superior
+  screens/     Mis Líderes y la vista "Entrar como"
   styles/      tokens.css (FrYDA) y app.css
 ```

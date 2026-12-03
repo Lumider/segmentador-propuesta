@@ -31,8 +31,8 @@ export function BarraApp({ ir }: Props) {
 }
 
 /**
- * Menú hamburguesa (como en 4m-propuestas): en la demo solo trae las propuestas de Mis Grupos
- * que se comparan. Al elegir una se abre Mis Grupos con esa propuesta.
+ * Menú hamburguesa (como en 4m-propuestas): en la demo solo trae las propuestas de Mis Líderes
+ * que se comparan. Al elegir una se abre Mis Líderes con esa propuesta.
  */
 function MenuLateral({ ir, onCerrar }: Props & { onCerrar: () => void }) {
   const propuesta = usePropuesta()
@@ -62,7 +62,7 @@ function MenuLateral({ ir, onCerrar }: Props & { onCerrar: () => void }) {
 
           <section className="menu__grupo" aria-labelledby="menu-propuestas">
             <p id="menu-propuestas" className="menu__titulo">
-              Mis Grupos · propuestas <span className="etiqueta-demo">DEMO</span>
+              Mis Líderes · propuestas <span className="etiqueta-demo">DEMO</span>
             </p>
             <ul>
               {PROPUESTAS.map((p) => {
@@ -75,7 +75,7 @@ function MenuLateral({ ir, onCerrar }: Props & { onCerrar: () => void }) {
                       aria-current={activa ? 'true' : undefined}
                       onClick={() => {
                         elegirPropuesta(p.id)
-                        ir('/mis-grupos')
+                        ir('/mis-lideres')
                         onCerrar()
                       }}
                     >

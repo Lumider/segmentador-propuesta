@@ -68,12 +68,8 @@ button {
   max-width: 430px;
   min-height: 100dvh;
   margin: 0 auto;
-  padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--space-4xl) + env(safe-area-inset-bottom));
   background: var(--surface-neutral-base);
-}
-
-.app--impostacion {
-  padding-bottom: var(--space-4xl);
 }
 
 @media (min-width: 431px) {
@@ -766,52 +762,6 @@ button {
   from { opacity: 0; }
 }
 
-/* ---------- Barra inferior ---------- */
-.nav {
-  position: fixed;
-  bottom: 0;
-  left: 50%;
-  z-index: 10;
-  width: 100%;
-  max-width: 430px;
-  display: flex;
-  padding: var(--space-m) var(--space-s) calc(var(--space-xl) + env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  border-top: var(--border-s) solid var(--border-neutral-subtle);
-  background: var(--surface-neutral-base);
-}
-
-.nav__item {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-s);
-  color: var(--content-neutral-base);
-  font-size: 11px;
-  line-height: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-}
-
-.nav__icono {
-  width: 22px;
-  height: 22px;
-  background: currentColor;
-  mask-size: contain;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-}
-
-.nav__item--activo {
-  color: var(--content-state-active);
-  font-weight: var(--weight-demi);
-}
-
 /* ---------- Impostación ---------- */
 .impostacion {
   position: sticky;
@@ -1049,7 +999,7 @@ button {
 .snackbar {
   position: fixed;
   left: 50%;
-  bottom: calc(84px + env(safe-area-inset-bottom));
+  bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom));
   z-index: 40;
   width: min(calc(100% - 32px), 398px);
   padding: var(--space-xl) var(--space-2xl);

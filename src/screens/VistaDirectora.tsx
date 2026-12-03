@@ -29,7 +29,7 @@ export function VistaDirectora({ codigo, onSalir }: { codigo: string; onSalir: (
     return (
       <main className="pantalla vacio">
         <p className="title-s-demi">No encontramos a esta directora</p>
-        <Boton texto="Volver a Mis Grupos" jerarquia="secundario" onClick={onSalir} />
+        <Boton texto="Volver a Mis Líderes" jerarquia="secundario" onClick={onSalir} />
       </main>
     )
   }
@@ -45,7 +45,7 @@ export function VistaDirectora({ codigo, onSalir }: { codigo: string; onSalir: (
             {d.estatus} | {d.nombre} | Cód. {d.codigo}
           </b>
         </p>
-        <button type="button" className="boton-icono boton-icono--borde" onClick={onSalir} aria-label="Salir y volver a Mis Grupos">
+        <button type="button" className="boton-icono boton-icono--borde" onClick={onSalir} aria-label="Salir y volver a Mis Líderes">
           <Icono nombre="intercambiar" tamano={20} />
         </button>
       </div>
@@ -85,7 +85,7 @@ export function VistaDirectora({ codigo, onSalir }: { codigo: string; onSalir: (
 
         <p className="caption-book texto-sutil">En el producto, aquí se abre el Inicio de {nombre} tal como ella lo ve.</p>
 
-        <Boton texto="Volver a Mis Grupos" jerarquia="secundario" ancho onClick={onSalir} />
+        <Boton texto="Volver a Mis Líderes" jerarquia="secundario" ancho onClick={onSalir} />
       </div>
     </main>
   )
