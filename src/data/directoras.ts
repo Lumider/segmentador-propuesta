@@ -36,12 +36,12 @@ export interface Metas {
 
 /**
  * Los 3 segmentos de la metodología, al mismo nivel y combinables por intersección.
- * Etiqueta corta (regla de Chip de FrYDA: máximo 2 palabras) y la definición completa como ayuda.
+ * Etiquetas tal como las define el documento de la metodología.
  */
 export const SEGMENTOS: { id: SegmentoId; etiqueta: string; definicion: string; cumple: (d: Directora) => boolean }[] = [
-  { id: 'nueva', etiqueta: 'Nuevas', definicion: 'Menos de 2 años como directora', cumple: (d) => d.nueva },
+  { id: 'nueva', etiqueta: 'Nuevas Directoras < 2 años', definicion: 'Menos de 2 años como directora', cumple: (d) => d.nueva },
   { id: 'cuadranteD', etiqueta: 'Cuadrante D', definicion: 'Le faltan MRM y primeros pedidos', cumple: (d) => d.cuadrante === 'D' },
-  { id: 'formadora', etiqueta: 'Formadoras', definicion: 'Potencial para formar nuevas directoras', cumple: (d) => d.potencialFormadora },
+  { id: 'formadora', etiqueta: 'Potenciales Formadoras', definicion: 'Potencial para formar nuevas directoras', cumple: (d) => d.potencialFormadora },
 ]
 
 export const TEXTO_PODEROSA: Record<EstadoPoderosa, string> = {

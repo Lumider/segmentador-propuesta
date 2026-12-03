@@ -433,6 +433,18 @@ button {
   flex: none;
 }
 
+.card__nombre {
+  text-align: left;
+  font-weight: var(--weight-demi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--content-action-link);
+}
+
+.card__nombre:hover {
+  color: var(--content-action-link-hover);
+}
+
 .card__titulo {
   display: flex;
   align-items: center;
