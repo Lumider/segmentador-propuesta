@@ -13,7 +13,7 @@ npm run dev
 
 ## Qué se puede probar
 
-- **Inicio de la BDM**: saludo, accesos rápidos, indicadores de su coordinación (calculados con las mismas directoras) y "Para enfocarte esta semana": cada segmento abre Mis Grupos ya filtrado.
+- **Inicio de la BDM**: el mismo home de la demo [4m-propuestas](https://github.com/cielaramirez/4m-propuestas) con el perfil BDM: saludo con la campaña, accesos rápidos, "Mi Campaña" con las cifras de su coordinación y pie de página.
 - **Menú** (arriba a la izquierda) y **barra inferior**: Inicio y Mis Grupos navegan; el resto avisa que no forma parte de la propuesta.
 
 - **Buscar** por nombre o código: la lista se filtra al escribir.

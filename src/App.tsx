@@ -59,15 +59,7 @@ export function App() {
         <>
           <BarraApp ruta={ruta} ir={ir} avisar={avisar} />
           {ruta === '/' ? (
-            <Inicio
-              irMisGrupos={() => ir('/mis-grupos')}
-              irSegmento={(id) => {
-                dir.elegirSegmento(id)
-                setAbierta(null)
-                ir('/mis-grupos')
-              }}
-              avisar={avisar}
-            />
+            <Inicio avisar={avisar} />
           ) : (
             <MisGrupos
               dir={dir}

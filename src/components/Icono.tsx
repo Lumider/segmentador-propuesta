@@ -10,6 +10,7 @@ const RUTAS = {
   intercambiar: <path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" />,
   info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></>,
   filtrar: <path d="M4 7h16M7 12h10M10 17h4" />,
+  calendario: <><rect x="4" y="5.5" width="16" height="14.5" rx="2" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></>,
 } as const
 
 export type NombreIcono = keyof typeof RUTAS

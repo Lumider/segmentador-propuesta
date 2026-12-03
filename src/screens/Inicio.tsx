@@ -1,119 +1,100 @@
-import { BDM, DIRECTORAS, SEGMENTOS, type SegmentoId } from '../data/directoras'
+import { BDM } from '../data/directoras'
+import { campanaDe } from '../data/calendario'
 import { Icono } from '../components/Icono'
-import { corte, dinero } from '../logic/formato'
-import grupos from '../assets/accesos/grupos.png'
-import reportes from '../assets/accesos/reportes.png'
-import incorporar from '../assets/accesos/incorporar.png'
-import crecer from '../assets/accesos/crecer.png'
-import cursos from '../assets/accesos/cursos.png'
-import icoVenta from '../assets/indicadores/venta.png'
-import icoCuadrante from '../assets/indicadores/cuadrante-a.png'
-import icoPoderosa from '../assets/indicadores/poderosa.png'
-import icoActivas from '../assets/indicadores/activas.png'
+import { dinero } from '../logic/formato'
+import caja from '../assets/inicio/ql-box.png'
+import reporte from '../assets/inicio/ql-report.png'
+import estadisticas from '../assets/inicio/ql-statistics.png'
+import incorporar from '../assets/inicio/ql-incorporate.png'
+import cursos from '../assets/inicio/ql-graduate.png'
+import indVenta from '../assets/inicio/ind-venta.png'
+import indActivas from '../assets/inicio/ind-activas.png'
+import indDeuda from '../assets/inicio/ind-deuda.png'
+import indCredito from '../assets/inicio/ind-credito.png'
+import chevron from '../assets/inicio/chevron-right.svg'
+import isotipo from '../assets/inicio/isotipo.svg'
 
 interface Props {
-  irMisGrupos: () => void
-  irSegmento: (id: SegmentoId) => void
   avisar: (texto: string) => void
 }
 
-const suma = (f: (d: (typeof DIRECTORAS)[number]) => number) => DIRECTORAS.reduce((t, d) => t + f(d), 0)
+const ACCESOS = [
+  { etiqueta: 'Realizar pedido', icono: caja },
+  { etiqueta: 'Reportes', icono: reporte, espejo: true },
+  { etiqueta: 'Elige crecer', icono: estadisticas },
+  { etiqueta: 'Incorporar', icono: incorporar },
+  { etiqueta: 'Mis cursos', icono: cursos },
+]
 
-/**
- * Inicio de la BDM: saludo, accesos rápidos, indicadores de su coordinación (calculados con
- * las mismas directoras de Mis Grupos) y los segmentos para enfocarse, que abren el segmentador.
- */
-export function Inicio({ irMisGrupos, irSegmento, avisar }: Props) {
-  const total = DIRECTORAS.length
-  const ventaReal = suma((d) => d.metas.ventaGP.real)
-  const ventaMeta = suma((d) => d.metas.ventaGP.meta)
-  const enA = DIRECTORAS.filter((d) => d.cuadrante === 'A').length
-  const poderosas = DIRECTORAS.filter((d) => d.liderPoderosa === 'proyecta').length
-  const activas = suma((d) => d.metas.activas.real)
+/** Mi Campaña de la BDM: cifras de su coordinación (ejemplo, las mismas de la demo 4m-propuestas). */
+const INDICADORES = [
+  { etiqueta: 'Venta de GP', valor: dinero(284500), icono: indVenta },
+  { etiqueta: 'Activas del grupo', valor: '126', icono: indActivas, clase: 'indicador__icono--activas' },
+  { etiqueta: 'Deuda actual', valor: dinero(0), icono: indDeuda },
+  { etiqueta: 'Crédito Yanbal', valor: dinero(0), icono: indCredito, clase: 'indicador__icono--credito' },
+]
 
-  const accesos = [
-    { etiqueta: 'Mis Grupos', icono: grupos, accion: irMisGrupos },
-    { etiqueta: 'Reportes', icono: reportes },
-    { etiqueta: 'Elige crecer', icono: crecer },
-    { etiqueta: 'Incorporar', icono: incorporar },
-    { etiqueta: 'Mis cursos', icono: cursos },
-  ]
-
-  const indicadores = [
-    { etiqueta: 'Venta GP de la coordinación', valor: dinero(ventaReal), detalle: `${Math.round((ventaReal / ventaMeta) * 100)}% de ${dinero(ventaMeta)}`, icono: icoVenta },
-    { etiqueta: 'Directoras en Cuadrante A', valor: `${enA} de ${total}`, detalle: `${Math.round((enA / total) * 100)}% de tu coordinación`, icono: icoCuadrante },
-    { etiqueta: 'Proyectan Líder Poderosa', valor: String(poderosas), detalle: 'Medalla de Liderazgo Bronce o más', icono: icoPoderosa },
-    { etiqueta: 'Activas de los grupos', valor: String(activas), detalle: 'Suma de sus Grupos Personales', icono: icoActivas },
-  ]
+/** Inicio de la BDM: el mismo home de la app (demo 4m-propuestas, perfil BDM). */
+export function Inicio({ avisar }: Props) {
+  const { campana } = campanaDe(new Date())
+  const noIncluido = (etiqueta: string) => () => avisar(`${etiqueta} no forma parte de esta propuesta`)
 
   return (
     <main className="pantalla inicio">
       <section className="saludo">
-        <p className="caption-book texto-sutil">{corte()}</p>
-        <h1 className="title-l-demi">¡Hola, {BDM.nombre}!</h1>
-        <p className="body-s-book texto-suave">¿Qué vas a hacer hoy?</p>
+        <p className="saludo__actualizado">Actualizado 09:30 a.m.</p>
+        <div className="saludo__fila">
+          <div>
+            <h1 className="title-l-demi">¡Hola, {BDM.nombre}!</h1>
+            <p className="saludo__pregunta">¿Qué vas a hacer hoy?</p>
+          </div>
+          <span className="saludo__campana">
+            <Icono nombre="calendario" tamano={16} />
+            Campaña {campana}
+          </span>
+        </div>
       </section>
 
       <ul className="accesos" aria-label="Accesos rápidos">
-        {accesos.map((a) => (
+        {ACCESOS.map((a) => (
           <li key={a.etiqueta}>
-            <button
-              type="button"
-              className="acceso caption-demi"
-              onClick={a.accion ?? (() => avisar(`${a.etiqueta} no forma parte de esta propuesta`))}
-            >
-              <span className="acceso__icono">
-                <img src={a.icono} alt="" />
-              </span>
+            <button type="button" className="acceso" onClick={noIncluido(a.etiqueta)}>
+              <img src={a.icono} alt="" className={a.espejo ? 'acceso__icono--espejo' : ''} />
               {a.etiqueta}
             </button>
           </li>
         ))}
       </ul>
 
-      <section className="bloque">
-        <div className="bloque__titulo">
-          <h2 className="title-s-demi">Mi Coordinación</h2>
-          <span className="caption-book texto-sutil">{BDM.coordinacion}</span>
-        </div>
-        <ul className="indicadores">
-          {indicadores.map((i) => (
-            <li key={i.etiqueta} className="indicador">
-              <img className="indicador__icono" src={i.icono} alt="" />
-              <span className="caption-book texto-suave">{i.etiqueta}</span>
-              <b className="title-m-demi">{i.valor}</b>
-              <span className="caption-book texto-sutil">{i.detalle}</span>
+      <section className="campana">
+        <h2 className="campana__titulo">Mi Campaña</h2>
+        <ul className="campana__tarjetas">
+          {INDICADORES.map((i) => (
+            <li key={i.etiqueta}>
+              <button type="button" className="indicador" onClick={noIncluido(i.etiqueta)}>
+                <span className="indicador__cabecera">
+                  <span className={`indicador__icono ${i.clase ?? ''}`}>
+                    <img src={i.icono} alt="" />
+                  </span>
+                  <img className="indicador__chevron" src={chevron} alt="" />
+                </span>
+                <span className="indicador__etiqueta">{i.etiqueta}</span>
+                <b className="indicador__valor">{i.valor}</b>
+              </button>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="bloque">
-        <div className="bloque__titulo">
-          <h2 className="title-s-demi">Para enfocarte esta semana</h2>
-          <span className="caption-book texto-sutil">Segmentos de la metodología</span>
-        </div>
-        <ul className="focos">
-          {SEGMENTOS.map((s) => {
-            const n = DIRECTORAS.filter(s.cumple).length
-            return (
-              <li key={s.id}>
-                <button type="button" className="foco" onClick={() => irSegmento(s.id)}>
-                  <b className="title-m-demi foco__numero">{n}</b>
-                  <span className="foco__texto">
-                    <span className="body-s-demi">{s.etiqueta}</span>
-                    <span className="caption-book texto-sutil">{s.definicion}</span>
-                  </span>
-                  <Icono nombre="chevron-derecha" tamano={20} />
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-        <button type="button" className="enlace inicio__ver-todas" onClick={irMisGrupos}>
-          Ver las {total} directoras en Mis Grupos
-        </button>
-      </section>
+      <footer className="pie">
+        <img src={isotipo} alt="" width={24} height={24} />
+        <p>UNIQUE S.A.&nbsp;&nbsp;|&nbsp;&nbsp;20100102413</p>
+        <p className="pie__enlaces">
+          <u>Política de Privacidad</u>
+          <u>Términos de servicio</u>
+        </p>
+        <p>©2026 Yanbal&nbsp;&nbsp;|&nbsp;&nbsp;Versión v1.0</p>
+      </footer>
     </main>
   )
 }
