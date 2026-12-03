@@ -679,6 +679,17 @@ button {
   align-items: flex-end;
 }
 
+.hoja-marco {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
 .hoja-velo {
   position: absolute;
   inset: 0;
@@ -943,12 +954,13 @@ button {
   justify-content: center;
 }
 
+/* El velo y el panel quedan dentro del marco del teléfono (430 px), como en la app */
 .menu-marco {
   position: relative;
   width: 100%;
   max-width: 430px;
   height: 100%;
-  pointer-events: none;
+  overflow: hidden;
 }
 
 .menu {
@@ -960,7 +972,6 @@ button {
   background: var(--surface-neutral-base);
   box-shadow: var(--shadow-3);
   overflow-y: auto;
-  pointer-events: auto;
   animation: entrar-izquierda var(--motion-base) var(--motion-ease);
 }
 

@@ -16,7 +16,8 @@ export function HojaInferior({ titulo, onCerrar, pie, children }: { titulo: stri
   }, [onCerrar])
 
   return createPortal(
-    <div className="hoja-capa">
+    <div className="hoja-capa" onClick={(e) => e.target === e.currentTarget && onCerrar()}>
+      <div className="hoja-marco">
       <div className="hoja-velo" onClick={onCerrar} />
       <section className="hoja" role="dialog" aria-modal="true" aria-label={titulo}>
         <span className="hoja__asa" aria-hidden="true" />
@@ -29,6 +30,7 @@ export function HojaInferior({ titulo, onCerrar, pie, children }: { titulo: stri
         <div className="hoja__cuerpo">{children}</div>
         {pie && <footer className="hoja__pie">{pie}</footer>}
       </section>
+      </div>
     </div>,
     document.body,
   )

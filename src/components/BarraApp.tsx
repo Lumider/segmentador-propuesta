@@ -49,9 +49,9 @@ function MenuLateral({ ir, onCerrar }: Props & { onCerrar: () => void }) {
   }, [onCerrar])
 
   return createPortal(
-    <div className="menu-capa">
-      <div className="hoja-velo" onClick={onCerrar} />
+    <div className="menu-capa" onClick={(e) => e.target === e.currentTarget && onCerrar()}>
       <div className="menu-marco">
+        <div className="hoja-velo" onClick={onCerrar} />
         <nav className="menu" aria-label="Menú">
           <div className="menu__cabecera">
             <b className="title-s-demi">Menú</b>
