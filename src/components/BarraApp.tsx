@@ -1,45 +1,42 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import logo from '../assets/marca/logo.svg'
-import { BDM } from '../data/directoras'
+import menu from '../assets/marca/menu.svg'
+import bolsa from '../assets/marca/bolsa.svg'
+import { elegirPropuesta, PROPUESTAS, usePropuesta } from '../logic/propuesta'
 import { Icono } from './Icono'
 import type { Ruta } from '../App'
 
-const OPCIONES: { etiqueta: string; ruta?: Ruta }[] = [
-  { etiqueta: 'Inicio', ruta: '/' },
-  { etiqueta: 'Mis Grupos', ruta: '/mis-grupos' },
-  { etiqueta: 'Mi Negocio' },
-  { etiqueta: 'Reportes' },
-  { etiqueta: 'Programas' },
-  { etiqueta: 'Formaciones' },
-  { etiqueta: 'Ayuda' },
-]
-
 interface Props {
-  ruta: Ruta
   ir: (ruta: Ruta) => void
-  avisar: (texto: string) => void
 }
 
-/** Barra superior de la app (Header de FrYDA): menú a la izquierda y logo al centro. */
-export function BarraApp({ ruta, ir, avisar }: Props) {
+/** Barra superior de Yanbal (como en la demo 4m-propuestas): menú, logo y bolsa. */
+export function BarraApp({ ir }: Props) {
   const [abierto, setAbierto] = useState(false)
   return (
     <header className="barra-app">
       <button type="button" className="barra-app__menu" onClick={() => setAbierto(true)} aria-label="Abrir menú" aria-expanded={abierto}>
-        <Icono nombre="menu" tamano={28} />
-        <span className="body-s-demi">Menú</span>
+        <img src={menu} alt="" width={32} height={32} />
       </button>
       <button type="button" className="barra-app__logo" onClick={() => ir('/')} aria-label="Ir al inicio">
         <img src={logo} alt="" />
       </button>
-      <span className="barra-app__espacio" aria-hidden="true" />
-      {abierto && <MenuLateral ruta={ruta} ir={ir} avisar={avisar} onCerrar={() => setAbierto(false)} />}
+      <span className="barra-app__bolsa" aria-label="Bolsa: 0 productos">
+        <img src={bolsa} alt="" />0
+      </span>
+      {abierto && <MenuLateral ir={ir} onCerrar={() => setAbierto(false)} />}
     </header>
   )
 }
 
-function MenuLateral({ ruta, ir, avisar, onCerrar }: Props & { onCerrar: () => void }) {
+/**
+ * Menú hamburguesa (como en 4m-propuestas): en la demo solo trae las propuestas de Mis Grupos
+ * que se comparan. Al elegir una se abre Mis Grupos con esa propuesta.
+ */
+function MenuLateral({ ir, onCerrar }: Props & { onCerrar: () => void }) {
+  const propuesta = usePropuesta()
+
   useEffect(() => {
     const alPulsar = (e: KeyboardEvent) => e.key === 'Escape' && onCerrar()
     window.addEventListener('keydown', alPulsar)
@@ -55,48 +52,45 @@ function MenuLateral({ ruta, ir, avisar, onCerrar }: Props & { onCerrar: () => v
     <div className="menu-capa">
       <div className="hoja-velo" onClick={onCerrar} />
       <div className="menu-marco">
-      <nav className="menu" aria-label="Menú">
-        <div className="menu__cabecera">
-          <span className="menu__avatar" aria-hidden="true">
-            {BDM.nombre[0]}
-            {BDM.apellido[0]}
-          </span>
-          <span className="menu__perfil">
-            <b className="body-m-demi">
-              {BDM.nombre} {BDM.apellido}
-            </b>
-            <span className="caption-book">BDM · {BDM.coordinacion}</span>
-          </span>
-          <button type="button" className="boton-icono" onClick={onCerrar} aria-label="Cerrar menú">
-            <Icono nombre="cerrar" />
-          </button>
-        </div>
-        <ul className="menu__lista">
-          {OPCIONES.map((o) => {
-            const activa = o.ruta === ruta
-            return (
-              <li key={o.etiqueta}>
-                <button
-                  type="button"
-                  className={`menu__opcion body-m-book ${activa ? 'menu__opcion--activa' : ''}`}
-                  aria-current={activa ? 'page' : undefined}
-                  onClick={() => {
-                    onCerrar()
-                    if (o.ruta) ir(o.ruta)
-                    else avisar(`${o.etiqueta} no forma parte de esta propuesta`)
-                  }}
-                >
-                  {o.etiqueta}
-                  <Icono nombre="chevron-derecha" tamano={20} />
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-        <button type="button" className="menu__salir enlace" onClick={() => { onCerrar(); avisar('Cerrar sesión no forma parte de esta propuesta') }}>
-          Cerrar sesión
-        </button>
-      </nav>
+        <nav className="menu" aria-label="Menú">
+          <div className="menu__cabecera">
+            <b className="title-s-demi">Menú</b>
+            <button type="button" className="boton-icono" onClick={onCerrar} aria-label="Cerrar menú">
+              <Icono nombre="cerrar" />
+            </button>
+          </div>
+
+          <section className="menu__grupo" aria-labelledby="menu-propuestas">
+            <p id="menu-propuestas" className="menu__titulo">
+              Mis Grupos · propuestas <span className="etiqueta-demo">DEMO</span>
+            </p>
+            <ul>
+              {PROPUESTAS.map((p) => {
+                const activa = p.id === propuesta
+                return (
+                  <li key={p.id}>
+                    <button
+                      type="button"
+                      className={`menu__opcion ${activa ? 'menu__opcion--activa' : ''}`}
+                      aria-current={activa ? 'true' : undefined}
+                      onClick={() => {
+                        elegirPropuesta(p.id)
+                        ir('/mis-grupos')
+                        onCerrar()
+                      }}
+                    >
+                      <span className="menu__texto">
+                        <b className="body-m-demi">{p.titulo}</b>
+                        <span className="caption-book">{p.detalle}</span>
+                      </span>
+                      {activa && <Icono nombre="check" tamano={20} />}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        </nav>
       </div>
     </div>,
     document.body,

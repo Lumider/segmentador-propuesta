@@ -453,6 +453,52 @@ button {
   margin-top: calc(-1 * var(--space-s));
 }
 
+/* ---------- Propuesta B · fila compacta desplegable ---------- */
+.lista--filas {
+  gap: var(--space-m);
+}
+
+.fila__cabecera {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-2xl);
+  border-radius: var(--radius-xl);
+  text-align: left;
+}
+
+.fila__nombre {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.fila__nombre b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fila__nombre .badge {
+  flex: none;
+}
+
+.fila__interior {
+  margin: 0 var(--space-2xl);
+  padding: var(--space-2xl) 0 var(--space-2xl);
+  border-top: var(--border-s) solid var(--border-neutral-subtle);
+}
+
+.fila__interior .card__relacion {
+  margin-bottom: calc(-1 * var(--space-m));
+  color: var(--content-neutral-base);
+}
+
 /* Banner de FrYDA: borde izquierdo de 4 px y texto Demi */
 .banner {
   padding: var(--space-m) var(--space-xl);
@@ -849,11 +895,10 @@ button {
 
 .barra-app__menu {
   justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-m);
-  height: var(--control-m);
-  padding-right: var(--space-m);
+  display: grid;
+  place-items: center;
+  margin-left: -6px;
+  padding: 6px;
   border-radius: var(--radius-m);
 }
 
@@ -867,8 +912,26 @@ button {
 
 .barra-app__logo img {
   display: block;
-  width: 84px;
+  width: 99px;
   height: auto;
+}
+
+.barra-app__bolsa {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-2xl);
+  border-radius: var(--radius-pill);
+  background: var(--surface-neutral-subtle);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: var(--weight-demi);
+}
+
+.barra-app__bolsa img {
+  width: 16px;
+  height: 16px;
 }
 
 /* ---------- Menú lateral ---------- */
@@ -904,37 +967,26 @@ button {
 .menu__cabecera {
   display: flex;
   align-items: center;
-  gap: var(--space-xl);
-  padding: var(--space-2xl) var(--space-m) var(--space-2xl) var(--space-3xl);
-  background: var(--surface-informative-subtle);
+  justify-content: space-between;
+  padding: 20px var(--space-2xl) 20px var(--space-3xl);
+  border-bottom: var(--border-s) solid var(--border-neutral-subtle);
 }
 
-.menu__avatar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: var(--control-m);
-  height: var(--control-m);
-  border-radius: var(--radius-pill);
-  background: var(--surface-status-brand-soft);
-  color: var(--tag-brand-content);
-  font-size: 14px;
-  font-weight: var(--weight-demi);
+.menu__grupo {
+  padding: 20px var(--space-3xl);
 }
 
-.menu__perfil {
-  flex: 1;
-  min-width: 0;
+.menu__titulo {
   display: flex;
-  flex-direction: column;
-}
-
-.menu__perfil .caption-book {
+  align-items: center;
+  gap: var(--space-m);
+  margin-bottom: var(--space-m);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--weight-demi);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--content-neutral-base);
-}
-
-.menu__lista {
-  padding: var(--space-m) 0;
 }
 
 .menu__opcion {
@@ -942,25 +994,40 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 52px;
-  padding: 0 var(--space-2xl) 0 var(--space-3xl);
+  gap: var(--space-xl);
+  padding: 14px 0;
+  border-bottom: var(--border-s) solid var(--border-neutral-subtle);
   text-align: left;
 }
 
-.menu__opcion:hover {
-  background: var(--surface-informative-subtle);
+.menu__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.menu__opcion--activa {
+.menu__texto .caption-book {
+  color: var(--content-neutral-base);
+}
+
+.menu__opcion--activa b,
+.menu__opcion--activa svg {
   color: var(--content-state-active);
-  font-weight: var(--weight-demi);
-  box-shadow: inset 4px 0 0 var(--content-state-active);
 }
 
-.menu__salir {
-  margin: auto var(--space-3xl) var(--space-3xl);
-  padding-top: var(--space-2xl);
-  align-self: flex-start;
+/* Etiqueta "DEMO" / "PROPUESTA A" (como la de 4m-propuestas) */
+.etiqueta-demo {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--tag-brand-bg);
+  color: var(--content-action-ghost);
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: var(--weight-demi);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
 }
 
 @keyframes entrar-izquierda {

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { SEGMENTOS } from '../data/directoras'
-import { CardDirectora } from '../components/CardDirectora'
+import { CardDirectora, FilaDirectora } from '../components/CardDirectora'
 import { Boton, Buscador, ChipAplicado, ChipFiltro, Enlace } from '../components/Controles'
 import { HojaInferior } from '../components/HojaInferior'
 import { etiquetaFiltro, GRUPOS_FILTRO, SIN_FILTROS, type Directorio, type Filtros } from '../logic/directorio'
 import { corte } from '../logic/formato'
+import { usePropuesta } from '../logic/propuesta'
 
 interface Props {
   dir: Directorio
@@ -23,6 +24,8 @@ export function MisGrupos({ dir, abierta, setAbierta, onVerComo }: Props) {
   const { todas, visibles, aplicados } = dir
   const n = visibles.length
   const filaSegmentos = useRef<HTMLDivElement>(null)
+  const propuesta = usePropuesta()
+  const Item = propuesta === 'B' ? FilaDirectora : CardDirectora
 
   // Si se llega con un segmento activo (desde el Inicio), la fila de chips lo muestra completo.
   useEffect(() => {
@@ -34,7 +37,9 @@ export function MisGrupos({ dir, abierta, setAbierta, onVerComo }: Props) {
   return (
     <main className="pantalla">
       <header className="cabecera">
-        <p className="caption-book cabecera__corte">{corte()}</p>
+        <p className="caption-book cabecera__corte">
+          {corte()} <span className="etiqueta-demo">Propuesta {propuesta}</span>
+        </p>
         <h1 className="title-l-demi">Mis Grupos</h1>
         <p className="body-s-book cabecera__descripcion">
           {todas.length > 0
@@ -95,9 +100,9 @@ export function MisGrupos({ dir, abierta, setAbierta, onVerComo }: Props) {
               accion={<Boton texto="Limpiar todo" jerarquia="secundario" tamano="medium" onClick={dir.limpiarTodo} />}
             />
           ) : (
-            <ul className="lista">
+            <ul className={`lista ${propuesta === 'B' ? 'lista--filas' : ''}`}>
               {visibles.map((d) => (
-                <CardDirectora
+                <Item
                   key={d.codigo}
                   d={d}
                   abierta={abierta === d.codigo}
