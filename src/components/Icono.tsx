@@ -42,3 +42,28 @@ export function Estrella({ llena }: { llena: boolean }) {
     </svg>
   )
 }
+
+/** Medalla de excelencia del PAR+ (cinta + disco), como en el folleto. `gris` cuando no se alcanza ninguna. */
+export type ColorMedalla = 'oro' | 'plata' | 'bronce' | 'ninguna'
+export type CintaMedalla = 'grupo' | 'liderazgo'
+
+export function MedallaIcono({ color, cinta, tamano = 44 }: { color: ColorMedalla; cinta: CintaMedalla; tamano?: number }) {
+  return (
+    <svg
+      className={`medalla-icono medalla-icono--${color} medalla-icono--cinta-${cinta}`}
+      width={tamano}
+      height={tamano}
+      viewBox="0 0 44 44"
+      aria-hidden="true"
+    >
+      {/* Broche */}
+      <rect className="medalla-icono__broche" x="13" y="2" width="18" height="5" rx="1.2" />
+      {/* Cinta */}
+      <path className="medalla-icono__cinta" d="M15 7h14v16l-7 4-7-4z" />
+      {/* Disco con borde grabado */}
+      <circle className="medalla-icono__borde" cx="22" cy="31" r="11.5" />
+      <circle className="medalla-icono__disco" cx="22" cy="31" r="9.5" />
+      <circle className="medalla-icono__brillo" cx="18.5" cy="27.5" r="3" />
+    </svg>
+  )
+}

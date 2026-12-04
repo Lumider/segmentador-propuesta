@@ -617,20 +617,51 @@ button {
   gap: var(--space-s);
 }
 
-.medalla__fila {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-m);
-}
-
 .medalla__etiqueta {
   color: var(--content-neutral-base);
 }
 
-.medalla__fila .badge {
+.medalla__cuerpo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.medalla__cuerpo .medalla-icono {
   flex: none;
 }
+
+.medalla__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+/* ---------- Medalla de excelencia (PAR+) ---------- */
+.medalla-icono__broche,
+.medalla-icono__borde {
+  fill: var(--medalla-metal-oscuro);
+}
+
+.medalla-icono__disco {
+  fill: var(--medalla-metal);
+}
+
+.medalla-icono__brillo {
+  fill: var(--medalla-metal-claro);
+  opacity: 0.7;
+}
+
+.medalla-icono--oro { --medalla-metal: #e4b43a; --medalla-metal-oscuro: #b8860b; --medalla-metal-claro: #fbe9a6; }
+.medalla-icono--plata { --medalla-metal: #c9ccd1; --medalla-metal-oscuro: #8f949c; --medalla-metal-claro: #f1f2f4; }
+.medalla-icono--bronce { --medalla-metal: #d4924f; --medalla-metal-oscuro: #9c5a24; --medalla-metal-claro: #f2cfa6; }
+.medalla-icono--ninguna { --medalla-metal: #e6e6e6; --medalla-metal-oscuro: #bdbdbd; --medalla-metal-claro: #f7f7f7; }
+
+/* Cinta: naranja para Grupo Personal y beige para Liderazgo, como en el folleto. */
+.medalla-icono--cinta-grupo .medalla-icono__cinta { fill: #e05a2b; }
+.medalla-icono--cinta-liderazgo .medalla-icono__cinta { fill: #d9cfbb; }
+.medalla-icono--ninguna .medalla-icono__cinta { fill: #d6d6d6; }
 
 /* ---------- Business Progress bar ---------- */
 .barra {

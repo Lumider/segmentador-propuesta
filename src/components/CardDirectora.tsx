@@ -1,7 +1,8 @@
 import type { Directora } from '../data/directoras'
 import { TEXTO_PODEROSA } from '../data/directoras'
 import { campanasCerradas, CAMPANAS_ANIO, medallaProyectada, REQUISITO_MEDALLA, type Medalla } from '../logic/medallas'
-import { BarraProgreso, Badge, Boton, Tag, type IntentTag } from './Controles'
+import { Badge, Boton, Tag, type IntentTag } from './Controles'
+import { MedallaIcono, type CintaMedalla, type ColorMedalla } from './Icono'
 import { Estrella, Icono } from './Icono'
 
 /** Cuadrante con los intents del Tag Business de FrYDA: A success · B info · C warning · D danger. */
@@ -116,8 +117,8 @@ export function FilaDirectora({ d, abierta, onAlternar, onVerComo }: Props) {
 function Detalle({ d }: { d: Directora }) {
   const cerradas = campanasCerradas()
   const medallas = [
-    { etiqueta: 'Gestión de Grupo Personal', cumplidas: d.campanasCA, criterio: 'en Cuadrante A' },
-    { etiqueta: 'Gestión de Liderazgo', cumplidas: d.campanasLiderazgo, criterio: 'con 60 % de hijas en A' },
+    { etiqueta: 'Gestión de Grupo Personal', cumplidas: d.campanasCA, criterio: 'en Cuadrante A', cinta: 'grupo' as CintaMedalla },
+    { etiqueta: 'Gestión de Liderazgo', cumplidas: d.campanasLiderazgo, criterio: 'con 60 % de hijas en A', cinta: 'liderazgo' as CintaMedalla },
   ]
 
   return (
@@ -143,22 +144,10 @@ function Detalle({ d }: { d: Directora }) {
           Proyección al cierre del año · Oro {REQUISITO_MEDALLA.Oro}, Plata {REQUISITO_MEDALLA.Plata} y Bronce {REQUISITO_MEDALLA.Bronce} de {CAMPANAS_ANIO} campañas
         </p>
         <ul>
-          {medallas.map(({ etiqueta, cumplidas, criterio }) => (
+          {medallas.map(({ etiqueta, cumplidas, criterio, cinta }) => (
             <li key={etiqueta} className="medalla">
-              <span className="medalla__fila">
-                <span className="caption-book medalla__etiqueta">{etiqueta}</span>
-                <MedallaProyectada cumplidas={cumplidas} cerradas={cerradas} />
-              </span>
-              {cumplidas === null ? (
-                <span className="caption-book card__ayuda">Todavía no tiene directoras directas a su cargo</span>
-              ) : (
-                <>
-                  <BarraProgreso valor={(cumplidas / CAMPANAS_ANIO) * 100} completa={cumplidas >= REQUISITO_MEDALLA.Bronce} />
-                  <span className="caption-book card__ayuda">
-                    {cumplidas} de {cerradas} campañas {criterio}
-                  </span>
-                </>
-              )}
+              <span className="caption-book medalla__etiqueta">{etiqueta}</span>
+              <MedallaObtenida cumplidas={cumplidas} cerradas={cerradas} criterio={criterio} cinta={cinta} />
             </li>
           ))}
         </ul>
@@ -169,14 +158,37 @@ function Detalle({ d }: { d: Directora }) {
   )
 }
 
-/** Medalla que aún puede lograr, como Badge Business; "Sin medalla" cuando ya no alcanza el Bronce. */
-function MedallaProyectada({ cumplidas, cerradas }: { cumplidas: number | null; cerradas: number }) {
-  if (cumplidas === null) return <Badge intent="neutral">No aplica</Badge>
+/**
+ * Medalla que la directora tiene proyectada: el dibujo de la medalla (Oro, Plata o Bronce, como en el
+ * folleto PAR+) con su nombre y las campañas cumplidas. Gris con "Sin medalla" cuando ya no alcanza el Bronce.
+ */
+function MedallaObtenida({ cumplidas, cerradas, criterio, cinta }: { cumplidas: number | null; cerradas: number; criterio: string; cinta: CintaMedalla }) {
+  if (cumplidas === null) {
+    return (
+      <span className="medalla__cuerpo">
+        <MedallaIcono color="ninguna" cinta={cinta} />
+        <span className="medalla__texto">
+          <Badge intent="neutral">No aplica</Badge>
+          <span className="caption-book card__ayuda">Todavía no tiene directoras directas a su cargo</span>
+        </span>
+      </span>
+    )
+  }
   const medalla = medallaProyectada(cumplidas, cerradas)
-  if (!medalla) return <Badge intent="neutral">Sin medalla</Badge>
+  const color: ColorMedalla = medalla ? (medalla.toLowerCase() as ColorMedalla) : 'ninguna'
   return (
-    <Badge intent={INTENT_MEDALLA[medalla]}>
-      <span aria-label={`Proyecta medalla de ${medalla}`}>{medalla}</span>
-    </Badge>
+    <span className="medalla__cuerpo" aria-label={medalla ? `Medalla de ${medalla}` : 'Sin medalla'}>
+      <MedallaIcono color={color} cinta={cinta} />
+      <span className="medalla__texto">
+        {medalla ? (
+          <Badge intent={INTENT_MEDALLA[medalla]}>Medalla de {medalla}</Badge>
+        ) : (
+          <Badge intent="neutral">Sin medalla</Badge>
+        )}
+        <span className="caption-book card__ayuda">
+          {cumplidas} de {cerradas} campañas {criterio}
+        </span>
+      </span>
+    </span>
   )
 }
