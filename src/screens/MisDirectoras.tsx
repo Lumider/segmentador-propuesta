@@ -57,7 +57,7 @@ export function MisDirectoras({ dir, abierta, setAbierta, onVerComo, onRegresar,
               {todas.length > 0 ? `Las ${todas.length} directoras de tu coordinación.` : 'Aquí verás a las directoras de tu coordinación.'}
             </p>
           </div>
-          {/* Ilustración 3D del set FrYDA (sustituta: el Figma usa "medal-01", no descargable desde esta sesión). */}
+          {/* Ilustración 3D del Figma (agenda de directoras, asset "medal-01"). */}
           <img className="cabecera__ilustracion" src={ilustracion} alt="" width={80} height={80} />
         </div>
 

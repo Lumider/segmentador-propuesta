@@ -13,7 +13,7 @@ npm run dev
 
 ## Qué se puede probar
 
-- **Cabecera de Mis Directoras**: "Regresar" al Inicio, corte (C13 - S2), título con ilustración 3D (sustituta: el Figma usa `medal-01`, pendiente de reemplazar en `src/assets/mis-directoras/directoras.png`), buscador y Filtrar. Pie de página FrYDA en todas las pantallas.
+- **Cabecera de Mis Directoras**: "Regresar" al Inicio, corte (C13 - S2), título con la ilustración 3D del Figma, buscador y Filtrar. Pie de página FrYDA en todas las pantallas.
 - **Inicio de la BDM**: el mismo home de la demo [4m-propuestas](https://github.com/cielaramirez/4m-propuestas) con el perfil BDM: saludo con la campaña, accesos rápidos, "Mi Campaña" con las cifras de su coordinación y pie de página.
 - **Menú hamburguesa** (como en 4m-propuestas): elige entre las dos propuestas de Mis Directoras y abre Mis Directoras con la elegida. La elección se recuerda; también se puede fijar con `?propuesta=a` o `?propuesta=b` en la URL.
   - **Propuesta A**: cards con "SNR | Hija de…", nombre subrayado y "Ver avance" desplegable.
