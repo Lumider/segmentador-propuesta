@@ -35,7 +35,8 @@ export function MisDirectoras({ dir, abierta, setAbierta, onVerComo, onRegresar,
   // Al elegir un segmento, la fila de chips lo deja a la vista completo.
   useEffect(() => {
     const fila = filaSegmentos.current
-    const chip = fila?.querySelector<HTMLElement>('fry-chip[checked]')
+    const i = SEGMENTOS.findIndex((s) => s.id === dir.segmento)
+    const chip = i >= 0 ? (fila?.children[i] as HTMLElement | undefined) : undefined
     if (fila && chip) fila.scrollTo({ left: chip.offsetLeft - fila.offsetLeft - 24, behavior: 'smooth' })
   }, [dir.segmento])
 
