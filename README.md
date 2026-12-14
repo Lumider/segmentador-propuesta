@@ -28,11 +28,12 @@ npm run dev
 
 ## Design system
 
-Todo sale de **FrYDA v1.0 · Foundations**:
+Todo sale de **FrYDA**, con sus componentes oficiales:
 
-- `src/styles/tokens.css`: alias de los tokens oficiales (`--fry-s-*` semánticos y `--fry-f-*` de componente). Cada uno trae como respaldo el valor exacto del Figma, así se ve igual aunque el CDN no cargue.
-- Tipografía Maison Neue (Book 400 / Demi 600, la de los prototipos) con los estilos `title / body / caption` (Book y Demi).
-- Componentes según su spec: Button (large 48 / medium 40), Chip Filter e Input (small 32, máx. 2 palabras), Tag y Badge Business, Business Progress bar (16 px), Searchbar, Card Business (radio 16, borde unselected/selected), Accordion (lo esencial siempre visible), Header-Cuadrante e Impostación.
+- **Componentes**: la librería de web components de FrYDA (`fry-*`, versión 3.0.3) se carga en `index.html` desde el CDN, tal como indica la guía "Instalación en HTML" del [Storybook](https://delightful-water-0fd3e730f.2.azurestaticapps.net/). `src/components/fryda.tsx` los envuelve para React (atributos kebab-case y eventos `fryClick`, `fryChange`, `fryToggle`…). Se usan Header, Button y Button icon, Searchbar, Chip (filter e input), Badge y Tag Business, Card Business + Accordion, Icon, Snackbar y Footer.
+- **Tokens**: `foundation → semantic → component` 1.7.0 del CDN. `src/styles/tokens.css` conserva alias (`--fry-s-*`, `--fry-f-*`) con el valor del Figma como respaldo para el layout propio de la propuesta.
+- Tipografía Maison Neue (Book 400 / Demi 600) con los estilos `title / body / caption`.
+- La ilustración de la cabecera es la del Figma (agenda de directoras); el inventario de Illustration de FrYDA aún no la incluye.
 
 ## Estructura
 
@@ -40,7 +41,7 @@ Todo sale de **FrYDA v1.0 · Foundations**:
 src/
   data/        directoras de ejemplo (con campañas cumplidas para las medallas) y calendario de campañas
   logic/       estado del segmentador, medallas y formatos
-  components/  controles FrYDA, card desplegable, hoja inferior y barra superior
+  components/  wrappers de los componentes FrYDA (fryda.tsx), card desplegable, hoja inferior, barra superior y pie
   screens/     Mis Directoras y la vista "Entrar como"
   styles/      tokens.css (FrYDA) y app.css
 ```

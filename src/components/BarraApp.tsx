@@ -1,32 +1,34 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import logo from '../assets/marca/logo.svg'
-import menu from '../assets/marca/menu.svg'
-import bolsa from '../assets/marca/bolsa.svg'
 import { elegirPropuesta, PROPUESTAS, usePropuesta } from '../logic/propuesta'
-import { Icono } from './Icono'
+import { FryButtonIcon, FryHeader, FryIcon, FrySnackbar } from './fryda'
 import type { Ruta } from '../App'
 
 interface Props {
   ir: (ruta: Ruta) => void
 }
 
-/** Barra superior de Yanbal (como en la demo 4m-propuestas): menú, logo y bolsa. */
-export function BarraApp({ ir }: Props) {
+interface PropsBarra extends Props {
+  avisar: (texto: string) => void
+}
+
+/**
+ * Header oficial de FrYDA (type "main": Menú, logo y bolsa). El logo navega al Inicio por su href
+ * (ruta con hash, así no hace falta interceptar el click); "Menu" abre el menú lateral de la demo.
+ */
+export function BarraApp({ ir, avisar }: PropsBarra) {
   const [abierto, setAbierto] = useState(false)
   return (
-    <header className="barra-app">
-      <button type="button" className="barra-app__menu" onClick={() => setAbierto(true)} aria-label="Abrir menú" aria-expanded={abierto}>
-        <img src={menu} alt="" width={32} height={32} />
-      </button>
-      <button type="button" className="barra-app__logo" onClick={() => ir('/')} aria-label="Ir al inicio">
-        <img src={logo} alt="" />
-      </button>
-      <span className="barra-app__bolsa" aria-label="Bolsa: 0 productos">
-        <img src={bolsa} alt="" />0
-      </span>
+    <>
+      <FryHeader
+        bagCount={0}
+        menuOpen={abierto}
+        logo={{ href: '#/' }}
+        onFryMenuClick={() => setAbierto(true)}
+        onFryBagClick={() => avisar('La bolsa no forma parte de esta propuesta')}
+      />
       {abierto && <MenuLateral ir={ir} onCerrar={() => setAbierto(false)} />}
-    </header>
+    </>
   )
 }
 
@@ -55,9 +57,7 @@ function MenuLateral({ ir, onCerrar }: Props & { onCerrar: () => void }) {
         <nav className="menu" aria-label="Menú">
           <div className="menu__cabecera">
             <b className="title-s-demi">Menú</b>
-            <button type="button" className="boton-icono" onClick={onCerrar} aria-label="Cerrar menú">
-              <Icono nombre="cerrar" />
-            </button>
+            <FryButtonIcon hierarchy="ghost" size="medium" icon="close-outline" accessibleLabel="Cerrar menú" onFryClick={onCerrar} />
           </div>
 
           <section className="menu__grupo" aria-labelledby="menu-propuestas">
@@ -83,7 +83,7 @@ function MenuLateral({ ir, onCerrar }: Props & { onCerrar: () => void }) {
                         <b className="body-m-demi">{p.titulo}</b>
                         <span className="caption-book">{p.detalle}</span>
                       </span>
-                      {activa && <Icono nombre="check" tamano={20} />}
+                      {activa && <FryIcon name="check-outline" size={20} className="menu__check" />}
                     </button>
                   </li>
                 )
@@ -97,12 +97,12 @@ function MenuLateral({ ir, onCerrar }: Props & { onCerrar: () => void }) {
   )
 }
 
-/** Snackbar de FrYDA: aviso breve abajo de la pantalla. */
+/** Snackbar oficial de FrYDA, fijo abajo de la pantalla. Se oculta solo a los 2,6 s (App). */
 export function Snackbar({ texto }: { texto: string | null }) {
   if (!texto) return null
   return (
-    <p className="snackbar body-m-book" role="status">
-      {texto}
-    </p>
+    <div className="snackbar-capa">
+      <FrySnackbar key={texto} tone="info" message={texto} />
+    </div>
   )
 }

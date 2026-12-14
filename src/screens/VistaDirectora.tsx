@@ -1,7 +1,6 @@
 import { DIRECTORAS, TEXTO_PODEROSA } from '../data/directoras'
 import { INTENT_CUADRANTE, LECTURA_CUADRANTE } from '../components/CardDirectora'
-import { Boton, Tag } from '../components/Controles'
-import { Icono } from '../components/Icono'
+import { FryButton, FryButtonIcon, FryIcon, FryTag } from '../components/fryda'
 import { corte } from '../logic/formato'
 
 function Bandera() {
@@ -29,7 +28,7 @@ export function VistaDirectora({ codigo, onSalir }: { codigo: string; onSalir: (
     return (
       <main className="pantalla vacio">
         <p className="title-s-demi">No encontramos a esta directora</p>
-        <Boton texto="Volver a Mis Directoras" jerarquia="secundario" onClick={onSalir} />
+        <FryButton text="Volver a Mis Directoras" hierarchy="secondary" onFryClick={onSalir} />
       </main>
     )
   }
@@ -45,9 +44,7 @@ export function VistaDirectora({ codigo, onSalir }: { codigo: string; onSalir: (
             {d.estatus} | {d.nombre} | Cód. {d.codigo}
           </b>
         </p>
-        <button type="button" className="boton-icono boton-icono--borde" onClick={onSalir} aria-label="Salir y volver a Mis Directoras">
-          <Icono nombre="intercambiar" tamano={20} />
-        </button>
+        <FryButtonIcon hierarchy="secondary" size="medium" icon="arrow-left-outline" accessibleLabel="Salir y volver a Mis Directoras" onFryClick={onSalir} />
       </div>
 
       <div className="vista">
@@ -57,7 +54,7 @@ export function VistaDirectora({ codigo, onSalir }: { codigo: string; onSalir: (
         </header>
 
         <p className="aviso body-s-book">
-          <Icono nombre="info" tamano={20} />
+          <FryIcon name="info-outline" size={20} className="aviso__icono" />
           Vista de solo lectura: ves la app como {nombre}, sin poder hacer acciones.
         </p>
 
@@ -69,7 +66,7 @@ export function VistaDirectora({ codigo, onSalir }: { codigo: string; onSalir: (
           <div>
             <dt className="caption-book">Cuadrante</dt>
             <dd>
-              <Tag intent={INTENT_CUADRANTE[d.cuadrante]}>{`Cuadrante ${d.cuadrante}`}</Tag>
+              <FryTag intent={INTENT_CUADRANTE[d.cuadrante]}>{`Cuadrante ${d.cuadrante}`}</FryTag>
             </dd>
           </div>
           <div>
@@ -85,7 +82,7 @@ export function VistaDirectora({ codigo, onSalir }: { codigo: string; onSalir: (
 
         <p className="caption-book texto-sutil">En el producto, aquí se abre el Inicio de {nombre} tal como ella lo ve.</p>
 
-        <Boton texto="Volver a Mis Directoras" jerarquia="secundario" ancho onClick={onSalir} />
+        <FryButton text="Volver a Mis Directoras" hierarchy="secondary" fullWidth onFryClick={onSalir} />
       </div>
     </main>
   )

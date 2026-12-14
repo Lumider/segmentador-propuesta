@@ -2,11 +2,10 @@ import type { Directora } from '../data/directoras'
 import { TEXTO_PODEROSA } from '../data/directoras'
 import { campanaDe } from '../data/calendario'
 import { campanasCerradas, medallaProyectada, type Medalla } from '../logic/medallas'
-import { Badge, Boton, Tag, type IntentTag } from './Controles'
-import { Icono, IconoSolido, type NombreSolido } from './Icono'
+import { FryAccordion, FryBadge, FryButton, FryButtonIcon, FryCardBusiness, FryIcon, FryTag, type Intent } from './fryda'
 
 /** Cuadrante con los intents del Tag Business de FrYDA: A success · B info · C warning · D danger. */
-export const INTENT_CUADRANTE: Record<Directora['cuadrante'], IntentTag> = { A: 'success', B: 'info', C: 'warning', D: 'danger' }
+export const INTENT_CUADRANTE: Record<Directora['cuadrante'], Intent> = { A: 'success', B: 'info', C: 'warning', D: 'danger' }
 
 /** Qué significa cada cuadrante (MRM × primeros pedidos). */
 export const LECTURA_CUADRANTE: Record<Directora['cuadrante'], string> = {
@@ -26,49 +25,43 @@ interface Props {
 }
 
 /**
- * Card de directora según el Figma "Segmentador BDM" (Card Business + Accordion de FrYDA):
+ * Card de directora según el Figma "Segmentador BDM", con los componentes oficiales de FrYDA:
+ * Card Business (body + Accordion en el footer), Tag y Badge Business, Button y Button icon.
  *   SNR | Hija de Gabriela M.
  *   Nombre Apellido (subrayado: al tocarlo se entra a su vista, impostación)      [A]
  *   [ Contactar ]  (llamar)  (copiar código)
  *   ─────────────────────────────────────────
  *   Ver avance ⌄  → Enganche PAR, Líd. Poderosa, PPed, MRM y medallas de gestión.
- * Lo esencial queda siempre a la vista. Una sola card abierta a la vez.
+ * Lo esencial queda siempre a la vista. Una sola card abierta a la vez (el padre controla `expanded`).
  */
 export function CardDirectora({ d, abierta, onAlternar, onVerComo, avisar }: Props) {
-  const panel = `avance-${d.codigo}`
-
   return (
-    <li className={`card ${abierta ? 'card--abierta' : ''}`}>
-      <div className="card__cuerpo">
-        <div className="card__nivel">
-          <span className="body-s-book card__relacion">
-            {d.estatus} | {d.relacion} de {d.de}
-          </span>
-          {d.nueva && <Badge intent="neutral">Nueva</Badge>}
+    <li>
+      <FryCardBusiness selected={abierta}>
+        <div slot="card-body" className="card__cuerpo">
+          <div className="card__nivel">
+            <span className="body-s-book card__relacion">
+              {d.estatus} | {d.relacion} de {d.de}
+            </span>
+            {d.nueva && <FryBadge intent="neutral">Nueva</FryBadge>}
+          </div>
+          <div className="card__titulo">
+            <h2 className="body-m-demi">
+              <button type="button" className="card__nombre" onClick={onVerComo} aria-label={`Entrar como ${d.nombre}`}>
+                {d.nombre}
+              </button>
+            </h2>
+            <TagCuadrante cuadrante={d.cuadrante} />
+          </div>
+          <Acciones d={d} avisar={avisar} />
         </div>
-        <div className="card__titulo">
-          <h2 className="body-m-demi">
-            <button type="button" className="card__nombre" onClick={onVerComo} aria-label={`Entrar como ${d.nombre}`}>
-              {d.nombre}
-            </button>
-          </h2>
-          <TagCuadrante cuadrante={d.cuadrante} />
-        </div>
-        <Acciones d={d} avisar={avisar} />
-      </div>
 
-      <button type="button" className="card__acordeon" aria-expanded={abierta} aria-controls={panel} onClick={onAlternar}>
-        <span className="body-s-demi">Ver avance</span>
-        <Icono nombre="chevron-abajo" className="card__chevron" />
-      </button>
-
-      <div className="card__panel" id={panel} role="region" aria-label={`Avance de ${d.nombre}`} inert={!abierta}>
-        <div className="card__panel-recorte">
-          <div className="card__panel-interior">
+        <FryAccordion slot="card-footer" expanded={abierta} header="Ver avance" onFryToggle={onAlternar}>
+          <div className="card__panel" role="region" aria-label={`Avance de ${d.nombre}`}>
             <Detalle d={d} />
           </div>
-        </div>
-      </div>
+        </FryAccordion>
+      </FryCardBusiness>
     </li>
   )
 }
@@ -77,48 +70,51 @@ export function CardDirectora({ d, abierta, onAlternar, onVerComo, avisar }: Pro
  * Propuesta B · fila compacta (como la Opción 5 de 4m-propuestas, sin semáforo ni tag Formadora):
  *   SNR | Hija de Gabriela M.
  *   Nombre  [Nueva]              [A] ⌄
- * El estatus y de quién es hija quedan a la vista sin desplegar, igual que en la Propuesta A.
- * Toda la fila despliega el detalle, sin un "Ver avance" aparte. Dentro están las acciones y "Entrar como".
+ * Es un Accordion de FrYDA dentro de la Card Business: toda la fila (su header) despliega el detalle,
+ * sin un "Ver avance" aparte. Dentro están las acciones y "Entrar como".
  */
 export function FilaDirectora({ d, abierta, onAlternar, onVerComo, avisar }: Props) {
-  const panel = `detalle-${d.codigo}`
   const primerNombre = d.nombre.split(' ')[0]
   return (
-    <li className={`card card--fila ${abierta ? 'card--abierta' : ''}`}>
-      <button type="button" className="fila__cabecera" aria-expanded={abierta} aria-controls={panel} onClick={onAlternar}>
-        <span className="fila__texto">
-          <span className="caption-book card__relacion">
-            {d.estatus} | {d.relacion} de {d.de}
-          </span>
-          <span className="fila__nombre">
-            <b className="body-m-demi">{d.nombre}</b>
-            {d.nueva && <Badge intent="neutral">Nueva</Badge>}
-          </span>
-        </span>
-        <TagCuadrante cuadrante={d.cuadrante} />
-        <Icono nombre="chevron-abajo" className="card__chevron" />
-      </button>
-
-      <div className="card__panel" id={panel} role="region" aria-label={`Detalle de ${d.nombre}`} inert={!abierta}>
-        <div className="card__panel-recorte">
-          <div className="card__panel-interior fila__interior">
+    <li>
+      <FryCardBusiness selected={abierta}>
+        <FryAccordion
+          slot="card-footer"
+          expanded={abierta}
+          onFryToggle={onAlternar}
+          header={
+            <span className="fila__cabecera">
+              <span className="fila__texto">
+                <span className="caption-book card__relacion">
+                  {d.estatus} | {d.relacion} de {d.de}
+                </span>
+                <span className="fila__nombre">
+                  <b className="body-m-demi">{d.nombre}</b>
+                  {d.nueva && <FryBadge intent="neutral">Nueva</FryBadge>}
+                </span>
+              </span>
+              <TagCuadrante cuadrante={d.cuadrante} />
+            </span>
+          }
+        >
+          <div className="card__panel fila__interior" role="region" aria-label={`Detalle de ${d.nombre}`}>
             <Acciones d={d} avisar={avisar} />
             <Detalle d={d} />
-            <Boton texto={`Entrar como ${primerNombre}`} jerarquia="secundario" tamano="medium" icono="flecha-derecha" ancho onClick={onVerComo} />
+            <FryButton text={`Entrar como ${primerNombre}`} hierarchy="secondary" size="medium" iconRight="arrow-right-outline" fullWidth onFryClick={onVerComo} />
           </div>
-        </div>
-      </div>
+        </FryAccordion>
+      </FryCardBusiness>
     </li>
   )
 }
 
 function TagCuadrante({ cuadrante }: { cuadrante: Directora['cuadrante'] }) {
   return (
-    <Tag intent={INTENT_CUADRANTE[cuadrante]} cuadrado>
+    <FryTag intent={INTENT_CUADRANTE[cuadrante]} className="card__cuadrante">
       <span aria-label={`Cuadrante ${cuadrante}: ${LECTURA_CUADRANTE[cuadrante]}`} title={LECTURA_CUADRANTE[cuadrante]}>
         {cuadrante}
       </span>
-    </Tag>
+    </FryTag>
   )
 }
 
@@ -135,26 +131,23 @@ function Acciones({ d, avisar }: { d: Directora; avisar: (t: string) => void }) 
   }
   return (
     <div className="card__acciones">
-      <Boton
-        texto="Contactar"
-        jerarquia="secundario"
-        tamano="medium"
-        icono="whatsapp"
-        iconoAntes
-        ancho
-        onClick={() => avisar(`Escribir a ${primerNombre} por WhatsApp no forma parte de esta propuesta`)}
+      <FryButton
+        text="Contactar"
+        hierarchy="secondary"
+        size="medium"
+        iconLeft="whatsapp-outline"
+        fullWidth
+        className="card__contactar"
+        onFryClick={() => avisar(`Escribir a ${primerNombre} por WhatsApp no forma parte de esta propuesta`)}
       />
-      <button
-        type="button"
-        className="boton-icono boton-icono--borde"
-        aria-label={`Llamar a ${primerNombre}`}
-        onClick={() => avisar(`Llamar a ${primerNombre} no forma parte de esta propuesta`)}
-      >
-        <Icono nombre="llamar" tamano={18} />
-      </button>
-      <button type="button" className="boton-icono boton-icono--borde" aria-label={`Copiar el código de ${primerNombre}`} onClick={copiar}>
-        <Icono nombre="copiar" tamano={18} />
-      </button>
+      <FryButtonIcon
+        hierarchy="secondary"
+        size="medium"
+        icon="call-outline"
+        accessibleLabel={`Llamar a ${primerNombre}`}
+        onFryClick={() => avisar(`Llamar a ${primerNombre} no forma parte de esta propuesta`)}
+      />
+      <FryButtonIcon hierarchy="secondary" size="medium" icon="copy-outline" accessibleLabel={`Copiar el código de ${primerNombre}`} onFryClick={copiar} />
     </div>
   )
 }
@@ -179,10 +172,10 @@ function Detalle({ d }: { d: Directora }) {
   return (
     <>
       <ul className="avance">
-        <Dato icono="estrella" tono="estrella" etiqueta={`Enganche PAR C${campana}`} valor={`NE${d.estrellas}`} ayuda={`Nivel de Estrella ${d.estrellas} de 6`} />
-        <Dato icono="trofeo" tono="trofeo" etiqueta="Líd. Poderosa" valor={TEXTO_PODEROSA[d.liderPoderosa]} />
-        <Dato icono={cumplePped ? 'check-circulo' : 'x-circulo'} tono={cumplePped ? 'ok' : 'no'} etiqueta="PPed" valor={cumplePped ? 'Cumple' : 'No cumple'} ayuda="Primeros pedidos de la campaña" />
-        <Dato icono={cumpleMrm ? 'check-circulo' : 'x-circulo'} tono={cumpleMrm ? 'ok' : 'no'} etiqueta="MRM" valor={cumpleMrm ? 'Cumple' : 'No cumple'} ayuda="Meta de venta mínima del Grupo Personal" />
+        <Dato icono="star-filled" color={COLOR_ESTRELLA} etiqueta={`Enganche PAR C${campana}`} valor={`NE${d.estrellas}`} ayuda={`Nivel de Estrella ${d.estrellas} de 6`} />
+        <Dato icono="trophy-filled" color={COLOR_TROFEO} etiqueta="Líd. Poderosa" valor={TEXTO_PODEROSA[d.liderPoderosa]} />
+        <Dato icono={cumplePped ? 'check-circle-filled' : 'close-circle-filled'} color={cumplePped ? COLOR_OK : COLOR_NO} etiqueta="PPed" valor={cumplePped ? 'Cumple' : 'No cumple'} ayuda="Primeros pedidos de la campaña" />
+        <Dato icono={cumpleMrm ? 'check-circle-filled' : 'close-circle-filled'} color={cumpleMrm ? COLOR_OK : COLOR_NO} etiqueta="MRM" valor={cumpleMrm ? 'Cumple' : 'No cumple'} ayuda="Meta de venta mínima del Grupo Personal" />
       </ul>
 
       <section className="avance__medallas" aria-label="Medallas de gestión">
@@ -200,11 +193,17 @@ function Detalle({ d }: { d: Directora }) {
   )
 }
 
-/** Una línea "Etiqueta: valor" del avance, con ícono sólido opcional a la izquierda. */
-function Dato({ icono, tono, etiqueta, valor, ayuda }: { icono?: NombreSolido; tono?: string; etiqueta: string; valor: string; ayuda?: string }) {
+/* Colores de los íconos del avance: tokens semánticos de FrYDA que el Icon acepta por nombre. */
+const COLOR_ESTRELLA = '--fry-s-color-content-action-ghost-default'
+const COLOR_TROFEO = '--fry-s-color-content-feedback-warning-base'
+const COLOR_OK = '--fry-s-color-content-feedback-success-base'
+const COLOR_NO = '--fry-s-color-content-feedback-danger-base'
+
+/** Una línea "Etiqueta: valor" del avance, con ícono sólido (filled) de FrYDA opcional a la izquierda. */
+function Dato({ icono, color, etiqueta, valor, ayuda }: { icono?: string; color?: string; etiqueta: string; valor: string; ayuda?: string }) {
   return (
     <li className="avance__item" title={ayuda}>
-      {icono && <IconoSolido nombre={icono} className={`avance__icono avance__icono--${tono}`} />}
+      {icono && <FryIcon name={icono} size={16} color={color} className="avance__icono" />}
       <span className="body-s-book">{etiqueta}:</span>
       <b className="body-s-demi">{valor}</b>
     </li>

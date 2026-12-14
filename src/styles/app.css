@@ -94,23 +94,6 @@ button {
   gap: var(--space-xl);
 }
 
-/* Button link de FrYDA con ícono a la izquierda: vuelve al Inicio */
-.regresar {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-m);
-  color: var(--content-action-link);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: var(--weight-demi);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.regresar:hover {
-  color: var(--content-action-link-hover);
-}
-
 .cabecera__corte {
   color: var(--content-neutral-base);
 }
@@ -142,6 +125,16 @@ button {
   gap: var(--space-m);
 }
 
+.cabecera__buscador {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Contador de filtros aplicados dentro del Button "Filtrar" (Badge system) */
+.cabecera__contador {
+  margin-left: var(--space-m);
+}
+
 /* Fila de segmentos: sobre el lienzo, debajo de la cabecera (Figma); se desplaza en horizontal */
 .segmentos {
   display: flex;
@@ -162,253 +155,6 @@ button {
   align-items: center;
   gap: var(--space-m) var(--space-xl);
 }
-
-/* ---------- Searchbar ---------- */
-.buscador {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--space-m);
-  height: var(--control-l);
-  padding: 0 var(--space-2xl);
-  border: var(--border-s) solid var(--border-neutral-base);
-  border-radius: var(--radius-pill);
-  background: var(--surface-neutral-base);
-  color: var(--content-neutral-base);
-  cursor: text;
-  transition: border-color var(--motion-fast) var(--motion-ease);
-}
-
-.buscador:hover {
-  border-color: var(--border-neutral-strong);
-}
-
-.buscador:focus-within {
-  border-color: var(--border-neutral-strong);
-  box-shadow: 0 0 0 1px var(--border-neutral-strong);
-}
-
-.buscador svg {
-  flex: none;
-}
-
-.buscador input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--content-neutral-strong);
-  font-size: 16px;
-  line-height: 24px;
-  text-overflow: ellipsis;
-}
-
-.buscador input:focus-visible {
-  box-shadow: none;
-}
-
-.buscador input::placeholder {
-  color: var(--content-neutral-mid);
-}
-
-.buscador input::-webkit-search-cancel-button {
-  display: none;
-}
-
-.buscador__borrar {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-pill);
-  background: var(--content-neutral-base);
-  color: var(--content-neutral-inverse);
-}
-
-/* ---------- Button ---------- */
-.boton {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-m);
-  border-radius: var(--radius-pill);
-  font-weight: var(--weight-demi);
-  white-space: nowrap;
-  transition: background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
-}
-
-.boton--large {
-  height: var(--control-l);
-  padding: 0 var(--space-3xl);
-  font-size: 16px;
-  line-height: 24px;
-}
-
-.boton--medium {
-  height: var(--control-m);
-  padding: 0 var(--space-2xl);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.boton--ancho {
-  width: 100%;
-}
-
-.boton--primario {
-  background: var(--button-primary-bg);
-  color: var(--button-primary-content);
-}
-
-.boton--primario:hover { background: var(--button-primary-bg-hover); }
-.boton--primario:active { background: var(--button-primary-bg-pressed); }
-
-.boton--secundario {
-  background: var(--button-secondary-bg);
-  color: var(--button-secondary-content);
-  border: var(--border-s) solid var(--button-secondary-border);
-}
-
-.boton--secundario:hover { background: var(--button-secondary-bg-hover); }
-.boton--secundario:active { background: var(--button-secondary-bg-pressed); }
-
-.cabecera__busqueda .boton--large {
-  padding: 0 var(--space-2xl);
-}
-
-.contador {
-  display: grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 var(--space-s);
-  border-radius: var(--radius-pill);
-  background: var(--chip-selected-bg);
-  color: var(--chip-selected-content);
-  font-size: 12px;
-  line-height: 16px;
-}
-
-.boton-icono {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: var(--control-m);
-  height: var(--control-m);
-  border-radius: var(--radius-pill);
-  color: var(--content-neutral-strong);
-}
-
-.boton-icono:hover {
-  background: var(--button-secondary-bg-hover);
-}
-
-.boton-icono--borde {
-  border: var(--border-s) solid var(--button-secondary-border);
-  background: var(--button-secondary-bg);
-}
-
-/* ---------- Link ---------- */
-.enlace {
-  color: var(--content-action-link);
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: var(--weight-demi);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.enlace:hover {
-  color: var(--content-action-link-hover);
-}
-
-/* ---------- Chip ---------- */
-.chip {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-s);
-  border: var(--border-s) solid var(--chip-border);
-  border-radius: var(--radius-pill);
-  background: var(--chip-bg);
-  color: var(--chip-content);
-  font-size: 14px;
-  line-height: 16px;
-  font-weight: var(--weight-demi);
-  white-space: nowrap;
-  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
-}
-
-.chip--small {
-  height: var(--control-s);
-  padding: 0 var(--space-xl);
-}
-
-.chip--medium {
-  height: var(--control-m);
-  padding: 0 var(--space-2xl);
-  gap: var(--space-m);
-}
-
-.chip:hover {
-  background: var(--button-secondary-bg-hover);
-}
-
-.chip--seleccionado,
-.chip--seleccionado:hover {
-  border-color: var(--chip-selected-bg);
-  background: var(--chip-selected-bg);
-  color: var(--chip-selected-content);
-}
-
-.chip--input {
-  gap: var(--space-m);
-  padding-right: var(--space-l);
-}
-
-/* ---------- Tag y Badge (Business) ---------- */
-.tag,
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: var(--border-s) solid;
-  border-radius: var(--radius-s);
-  font-weight: var(--weight-demi);
-  white-space: nowrap;
-}
-
-.tag {
-  height: 28px;
-  padding: var(--space-s) var(--space-xl);
-  font-size: 14px;
-  line-height: 20px;
-}
-
-.tag--cuadrado {
-  width: 28px;
-  padding: 0;
-}
-
-.badge {
-  height: 20px;
-  padding: 0 var(--space-m);
-  font-size: 12px;
-  line-height: 16px;
-}
-
-.tag--neutral { background: var(--tag-neutral-bg); color: var(--tag-neutral-content); border-color: var(--tag-neutral-border); }
-.tag--success { background: var(--tag-success-bg); color: var(--tag-success-content); border-color: var(--tag-success-border); }
-.tag--warning { background: var(--tag-warning-bg); color: var(--tag-warning-content); border-color: var(--tag-warning-border); }
-.tag--danger { background: var(--tag-danger-bg); color: var(--tag-danger-content); border-color: var(--tag-danger-border); }
-.tag--info { background: var(--tag-info-bg); color: var(--tag-info-content); border-color: var(--tag-info-border); }
-.tag--brand { background: var(--tag-brand-bg); color: var(--tag-brand-content); border-color: var(--tag-brand-border); }
 
 /* ---------- Resultados ---------- */
 .resultados {
@@ -441,19 +187,12 @@ button {
   gap: var(--space-xl);
 }
 
-/* ---------- Card Business desplegable ---------- */
-.card {
-  border: var(--border-s) solid var(--card-border);
-  border-radius: var(--radius-xl);
-  background: var(--card-bg);
-  transition: border-color var(--motion-base) var(--motion-ease), box-shadow var(--motion-base) var(--motion-ease);
+.lista--filas {
+  gap: var(--space-m);
 }
 
-.card--abierta {
-  border-color: var(--card-border-selected);
-  box-shadow: var(--shadow-2);
-}
-
+/* ---------- Card Business desplegable (FrYDA) ----------
+   La Card no aporta padding: lo trae el body (.card__cuerpo) y el panel del Accordion (.card__panel). */
 .card__cuerpo {
   display: flex;
   flex-direction: column;
@@ -461,16 +200,24 @@ button {
   padding: var(--space-2xl);
 }
 
-/* Acciones: Contactar ocupa el ancho libre; llamar y copiar son Button Icon de 40 px */
+/* Acciones: Contactar ocupa el ancho libre; llamar y copiar son Button icon de 40 px */
 .card__acciones {
   display: flex;
   gap: var(--space-m);
   margin-top: var(--space-s);
 }
 
-.card__acciones .boton {
+.card__contactar {
   flex: 1;
   min-width: 0;
+}
+
+/* Panel que despliega el Accordion "Ver avance" */
+.card__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+  padding: 0 var(--space-2xl) var(--space-2xl);
 }
 
 .card__nivel {
@@ -486,10 +233,6 @@ button {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.card__nivel .badge {
-  flex: none;
 }
 
 .card__nombre {
@@ -511,19 +254,12 @@ button {
   gap: var(--space-xl);
 }
 
-/* ---------- Propuesta B · fila compacta desplegable ---------- */
-.lista--filas {
-  gap: var(--space-m);
-}
-
+/* ---------- Propuesta B · fila compacta: el header del Accordion es toda la fila ---------- */
 .fila__cabecera {
-  width: 100%;
-  min-height: 56px;
   display: flex;
   align-items: center;
   gap: var(--space-xl);
-  padding: var(--space-xl) var(--space-2xl);
-  border-radius: var(--radius-xl);
+  min-width: 0;
   text-align: left;
 }
 
@@ -553,18 +289,9 @@ button {
   white-space: nowrap;
 }
 
-.fila__nombre .badge {
-  flex: none;
-}
-
 .fila__interior {
-  margin: 0 var(--space-2xl);
-  padding: var(--space-2xl) 0 var(--space-2xl);
+  padding-top: var(--space-2xl);
   border-top: var(--border-s) solid var(--border-neutral-subtle);
-}
-
-.fila__interior .card__acciones {
-  margin-top: 0;
 }
 
 /* Banner de FrYDA: borde izquierdo de 4 px y texto Demi */
@@ -577,50 +304,6 @@ button {
 .banner--success { background: var(--banner-success-bg); color: var(--banner-success-content); border-color: var(--banner-success-border); }
 .banner--warning { background: var(--banner-warning-bg); color: var(--banner-warning-content); border-color: var(--banner-warning-border); }
 .banner--danger { background: var(--banner-danger-bg); color: var(--banner-danger-content); border-color: var(--banner-danger-border); }
-
-/* Accordion "Ver avance" */
-.card__acordeon {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: var(--space-2xl);
-  border-top: var(--border-s) solid var(--border-neutral-subtle);
-  text-align: left;
-}
-
-.card__chevron {
-  flex: none;
-  color: var(--content-neutral-strong);
-  transition: transform var(--motion-base) var(--motion-ease);
-}
-
-.card--abierta .card__chevron {
-  transform: rotate(180deg);
-}
-
-/* Panel que se despliega (grid 0fr → 1fr para animar el alto real) */
-.card__panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows var(--motion-base) var(--motion-ease);
-}
-
-.card--abierta .card__panel {
-  grid-template-rows: 1fr;
-}
-
-.card__panel-recorte {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.card__panel-interior {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2xl);
-  padding: 0 var(--space-2xl) var(--space-2xl);
-}
 
 /* Lista "Dato: valor" del avance, con ícono sólido de 16 px alineado a la primera línea */
 .avance {
@@ -658,27 +341,6 @@ button {
   color: var(--content-neutral-subtle);
 }
 
-/* ---------- Business Progress bar ---------- */
-.barra {
-  display: block;
-  height: 16px;
-  border: var(--border-s) solid var(--progress-border);
-  border-radius: var(--radius-pill);
-  background: var(--progress-bg);
-  overflow: hidden;
-}
-
-.barra__avance {
-  display: block;
-  height: 100%;
-  background: var(--progress-content);
-  transition: width var(--motion-base) var(--motion-ease);
-}
-
-.barra--completa .barra__avance {
-  background: var(--progress-success);
-}
-
 /* ---------- Vacíos ---------- */
 .vacio {
   display: flex;
@@ -689,7 +351,7 @@ button {
   text-align: center;
 }
 
-.vacio .boton {
+.vacio fry-button {
   margin-top: var(--space-xl);
 }
 
@@ -765,9 +427,9 @@ button {
   border-top: var(--border-s) solid var(--border-neutral-subtle);
 }
 
-.hoja__pie .boton {
+.hoja__accion {
   flex: 1;
-  padding: 0 var(--space-xl);
+  min-width: 0;
 }
 
 .grupo-filtro {
@@ -844,7 +506,7 @@ button {
   color: var(--content-feedback-info-base);
 }
 
-.aviso svg {
+.aviso__icono {
   flex: none;
 }
 
@@ -866,61 +528,6 @@ button {
   padding-top: var(--space-xl);
   border-top: var(--border-s) solid var(--border-neutral-subtle);
   color: var(--content-neutral-base);
-}
-
-/* ---------- Barra superior (Header) ---------- */
-.barra-app {
-  position: sticky;
-  top: 0;
-  z-index: 8;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  height: 56px;
-  padding: 0 var(--space-2xl);
-  border-bottom: var(--border-s) solid var(--border-neutral-subtle);
-  background: var(--surface-neutral-base);
-}
-
-.barra-app__menu {
-  justify-self: start;
-  display: grid;
-  place-items: center;
-  margin-left: -6px;
-  padding: 6px;
-  border-radius: var(--radius-m);
-}
-
-.barra-app__logo {
-  display: grid;
-  place-items: center;
-  height: var(--control-m);
-  padding: 0 var(--space-m);
-  border-radius: var(--radius-m);
-}
-
-.barra-app__logo img {
-  display: block;
-  width: 99px;
-  height: auto;
-}
-
-.barra-app__bolsa {
-  justify-self: end;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-s);
-  padding: var(--space-s) var(--space-2xl);
-  border-radius: var(--radius-pill);
-  background: var(--surface-neutral-subtle);
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: var(--weight-demi);
-}
-
-.barra-app__bolsa img {
-  width: 16px;
-  height: 16px;
 }
 
 /* ---------- Menú lateral ---------- */
@@ -1000,7 +607,7 @@ button {
 }
 
 .menu__opcion--activa b,
-.menu__opcion--activa svg {
+.menu__check {
   color: var(--content-state-active);
 }
 
@@ -1023,18 +630,13 @@ button {
   from { transform: translateX(-100%); }
 }
 
-/* ---------- Snackbar ---------- */
-.snackbar {
+/* ---------- Snackbar de FrYDA, fijo abajo de la pantalla ---------- */
+.snackbar-capa {
   position: fixed;
   left: 50%;
   bottom: calc(var(--space-2xl) + env(safe-area-inset-bottom));
   z-index: 40;
   width: min(calc(100% - 32px), 398px);
-  padding: var(--space-xl) var(--space-2xl);
-  border-radius: var(--radius-m);
-  background: var(--surface-neutral-inverse, #1c1f28);
-  color: var(--content-neutral-inverse);
-  box-shadow: var(--shadow-3);
   transform: translateX(-50%);
   animation: aparecer var(--motion-base) var(--motion-ease);
 }
@@ -1229,23 +831,4 @@ button {
   font-size: 24px;
   line-height: 32px;
   font-weight: 600;
-}
-
-.pie {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  padding: 32px 24px;
-  font-size: 12px;
-  line-height: 16px;
-  text-align: center;
-}
-
-.pie__enlaces {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2xl) var(--space-3xl);
-  font-weight: var(--weight-demi);
 }

@@ -56,7 +56,7 @@ export function App() {
         <VistaDirectora codigo={ruta.slice('/como/'.length)} onSalir={() => ir('/mis-directoras')} />
       ) : (
         <>
-          <BarraApp ir={ir} />
+          <BarraApp ir={ir} avisar={avisar} />
           {ruta === '/' ? (
             <Inicio avisar={avisar} />
           ) : (

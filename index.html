@@ -8,10 +8,24 @@
     <meta name="theme-color" content="#f5f3ef" />
     <title>Mis Directoras · Segmentador</title>
 
-    <!-- FrYDA: tipografía (Maison Neue) y tokens. Si el CDN no responde, cada token usa el valor del Figma como respaldo. -->
+    <!--
+      FrYDA (guía "Instalación en HTML" del Storybook): tipografía, tokens (foundation → semantic → component)
+      y la librería de web components desde el CDN. El cargador detecta las etiquetas fry-* de la página y
+      descarga solo esos componentes; iconos e ilustraciones los pide cada componente al CDN.
+    -->
     <link rel="stylesheet" crossorigin="anonymous" href="https://frydacdn.yanbal.com/assets/fonts/1.0.0/fonts.css" />
     <link rel="stylesheet" crossorigin="anonymous" href="https://frydacdn.yanbal.com/styles/1.7.0/foundation.css" />
     <link rel="stylesheet" crossorigin="anonymous" href="https://frydacdn.yanbal.com/styles/1.7.0/semantic.css" />
+    <link rel="stylesheet" crossorigin="anonymous" href="https://frydacdn.yanbal.com/styles/1.7.0/component.css" />
+    <link rel="stylesheet" crossorigin="anonymous" href="https://frydacdn.yanbal.com/components/3.0.3/component-library.css" />
+    <script type="module" crossorigin="anonymous" src="https://frydacdn.yanbal.com/components/3.0.3/component-library.esm.js"></script>
+    <!-- Los tokens 1.7.0 publican el peso tipográfico como texto (demi/book); la guía indica este ajuste. -->
+    <style>
+      :root {
+        --fry-p-typography-font-weight-demi: 600;
+        --fry-p-typography-font-weight-book: 400;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

@@ -1,17 +1,25 @@
-import isotipo from '../assets/inicio/isotipo.svg'
+import { FryFooter } from './fryda'
 
-/** Footer/Full-width de FrYDA: isotipo, datos legales, políticas y versión. El mismo en todas las pantallas. */
-export function Pie() {
+/** Enlaces legales del Footer de FrYDA (mín. 3). En la demo no navegan: se avisa con el snackbar. */
+const ENLACES = [
+  { label: 'Política de Privacidad', href: '#/politica-de-privacidad' },
+  { label: 'Política de Cookies', href: '#/politica-de-cookies' },
+  { label: 'Términos de servicio', href: '#/terminos-de-servicio' },
+]
+
+/** Footer oficial de FrYDA: isotipo, datos legales, políticas y versión. El mismo en todas las pantallas. */
+export function Pie({ avisar }: { avisar?: (texto: string) => void }) {
   return (
-    <footer className="pie">
-      <img src={isotipo} alt="" width={24} height={24} />
-      <p>UNIQUE S.A.&nbsp;&nbsp;|&nbsp;&nbsp;20100102413</p>
-      <p className="pie__enlaces">
-        <u>Política de Privacidad</u>
-        <u>Política de Cookies</u>
-        <u>Términos de servicio</u>
-      </p>
-      <p>©2026 Yanbal&nbsp;&nbsp;|&nbsp;&nbsp;Versión v2.0</p>
-    </footer>
+    <FryFooter
+      copyright="©2026 Yanbal"
+      companyInfo="UNIQUE S.A."
+      legalInfo="20100102413"
+      version="Versión v2.0"
+      links={ENLACES}
+      onFryFooterLinkClick={(detalle) => {
+        detalle.originalEvent?.preventDefault()
+        avisar?.(`${detalle.label ?? 'Este enlace'} no forma parte de esta propuesta`)
+      }}
+    />
   )
 }

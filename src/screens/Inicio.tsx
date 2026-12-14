@@ -1,6 +1,6 @@
 import { BDM } from '../data/directoras'
 import { campanaDe } from '../data/calendario'
-import { Icono } from '../components/Icono'
+import { FryIcon } from '../components/fryda'
 import { dinero } from '../logic/formato'
 import caja from '../assets/inicio/ql-box.png'
 import reporte from '../assets/inicio/ql-report.png'
@@ -49,7 +49,7 @@ export function Inicio({ avisar }: Props) {
             <p className="saludo__pregunta">¿Qué vas a hacer hoy?</p>
           </div>
           <span className="saludo__campana">
-            <Icono nombre="calendario" tamano={16} />
+            <FryIcon name="calendar-outline" size={16} />
             Campaña {campana}
           </span>
         </div>
@@ -86,7 +86,7 @@ export function Inicio({ avisar }: Props) {
         </ul>
       </section>
 
-      <Pie />
+      <Pie avisar={avisar} />
     </main>
   )
 }
