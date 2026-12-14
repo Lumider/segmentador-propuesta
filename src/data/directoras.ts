@@ -33,7 +33,7 @@ export interface Directora {
 export const BDM = { nombre: 'Allison', apellido: 'Paredes', coordinacion: 'Coordinación Lima Norte', codigo: '1100457823' }
 
 /**
- * Los 3 segmentos de la metodología, al mismo nivel y combinables por intersección.
+ * Los 3 segmentos de la metodología, al mismo nivel y excluyentes (se elige uno a la vez).
  * Etiquetas cortas como en el Figma (ND = Nueva Directora); la definición completa va en el tooltip.
  */
 export const SEGMENTOS: { id: SegmentoId; etiqueta: string; definicion: string; cumple: (d: Directora) => boolean }[] = [

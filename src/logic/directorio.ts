@@ -41,8 +41,9 @@ function cumpleFiltros(d: Directora, f: Filtros): boolean {
   )
 }
 
-const conSegmentos = (lista: Directora[], ids: SegmentoId[]) =>
-  lista.filter((d) => ids.every((id) => SEGMENTOS.find((s) => s.id === id)!.cumple(d)))
+/** Un solo segmento activo (los chips son excluyentes); sin segmento pasan todas. */
+const conSegmento = (lista: Directora[], id: SegmentoId | null) =>
+  id === null ? lista : lista.filter((d) => SEGMENTOS.find((s) => s.id === id)!.cumple(d))
 
 const normalizar = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 
@@ -50,58 +51,48 @@ export function etiquetaFiltro(grupo: keyof Filtros, valor: string): string {
   return GRUPOS_FILTRO.find((g) => g.id === grupo)?.opciones.find((o) => o.valor === valor)?.etiqueta ?? valor
 }
 
-/** Estado del segmentador: segmentos (intersección) + búsqueda por nombre o código + filtros adicionales. */
+/** Estado del segmentador: un segmento (excluyente) + búsqueda por nombre o código + filtros adicionales. */
 export function useDirectorio(sinDirectoras = false) {
   const todas = sinDirectoras ? [] : DIRECTORAS
-  const [segmentos, setSegmentos] = useState<SegmentoId[]>([])
+  const [segmento, setSegmento] = useState<SegmentoId | null>(null)
   const [busqueda, setBusqueda] = useState('')
   const [filtros, setFiltros] = useState<Filtros>(SIN_FILTROS)
 
   const texto = normalizar(busqueda)
   const visibles = useMemo(
     () =>
-      conSegmentos(todas, segmentos)
+      conSegmento(todas, segmento)
         .filter((d) => cumpleFiltros(d, filtros))
         .filter((d) => texto === '' || normalizar(d.nombre).includes(texto) || d.codigo.includes(texto.replace(/\s/g, ''))),
-    [todas, segmentos, filtros, texto],
+    [todas, segmento, filtros, texto],
   )
 
   const aplicados = (Object.keys(filtros) as (keyof Filtros)[]).flatMap((g) => filtros[g].map((valor) => ({ grupo: g, valor })))
-  const hayCriterios = segmentos.length > 0 || aplicados.length > 0 || texto !== ''
+  const hayCriterios = segmento !== null || aplicados.length > 0 || texto !== ''
 
   return {
     todas,
     visibles,
-    segmentos,
+    segmento,
     busqueda,
     setBusqueda,
     filtros,
     setFiltros,
     aplicados,
     hayCriterios,
-    alternarSegmento: (id: SegmentoId) => setSegmentos((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])),
+    /** El Chip choice de FrYDA no se desmarca al volver a tocarlo: el segmento se quita con "Limpiar todo". */
+    elegirSegmento: (id: SegmentoId) => setSegmento(id),
     quitarFiltro: (grupo: keyof Filtros, valor: string) => setFiltros((f) => ({ ...f, [grupo]: f[grupo].filter((v) => v !== valor) })),
-    /** Desde el Inicio: abre Mis Directoras con solo ese segmento activo. */
-    elegirSegmento: (id: SegmentoId) => {
-      setSegmentos([id])
-      setFiltros(SIN_FILTROS)
-      setBusqueda('')
-    },
     limpiarTodo: () => {
-      setSegmentos([])
+      setSegmento(null)
       setFiltros(SIN_FILTROS)
       setBusqueda('')
     },
-    /** Cuántas quedarían con estos filtros (para el botón de la hoja), con segmentos y búsqueda actuales. */
+    /** Cuántas quedarían con estos filtros (para el botón de la hoja), con el segmento y la búsqueda actuales. */
     contarCon: (f: Filtros) =>
-      conSegmentos(todas, segmentos)
+      conSegmento(todas, segmento)
         .filter((d) => cumpleFiltros(d, f))
         .filter((d) => texto === '' || normalizar(d.nombre).includes(texto) || d.codigo.includes(texto.replace(/\s/g, ''))).length,
-    /** Cuántas quedan si se suma (o mantiene) este segmento, con lo demás aplicado: anticipa el resultado. */
-    cuantasCon: (id: SegmentoId) => {
-      const ids = segmentos.includes(id) ? segmentos : [...segmentos, id]
-      return conSegmentos(todas, ids).filter((d) => cumpleFiltros(d, filtros)).length
-    },
   }
 }
 

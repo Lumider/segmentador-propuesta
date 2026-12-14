@@ -111,6 +111,8 @@ export function FryButtonIcon({
 export function FryChip({
   type = 'filter',
   label,
+  name,
+  value,
   checked,
   size = 'small',
   title,
@@ -120,6 +122,9 @@ export function FryChip({
 }: {
   type?: 'choice' | 'filter' | 'input'
   label: string
+  /** Agrupa el conjunto: en choice, los chips con el mismo name son excluyentes (radio). */
+  name?: string
+  value?: string
   checked?: boolean
   size?: 'small' | 'medium'
   /** Tooltip nativo con la definición del segmento. */
@@ -133,7 +138,7 @@ export function FryChip({
     fryChange: onFryChange && ((e) => onFryChange(e.detail)),
     fryChipDismiss: onFryChipDismiss,
   })
-  return <fry-chip ref={ref} className={className} type={type} label={label} size={size} title={title} checked={si(checked)} />
+  return <fry-chip ref={ref} className={className} type={type} label={label} name={name} value={value} size={size} title={title} checked={si(checked)} />
 }
 
 /* ---------- Tag y Badge ---------- */

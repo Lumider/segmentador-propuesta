@@ -1,6 +1,6 @@
 # Mis Directoras · Segmentador (propuesta final)
 
-Propuesta navegable, **solo mobile**, del segmentador de directoras para la BDM. Es la versión pulida de la "Opción 5": buscador + Filtrar + segmentos combinables, con cards desplegables que muestran el detalle y las medallas de gestión de cada directora. Sin backend: los datos son de ejemplo.
+Propuesta navegable, **solo mobile**, del segmentador de directoras para la BDM. Es la versión pulida de la "Opción 5": buscador + Filtrar + segmentos excluyentes, con cards desplegables que muestran el detalle y las medallas de gestión de cada directora. Sin backend: los datos son de ejemplo.
 
 ## Cómo correrla
 
@@ -20,7 +20,7 @@ npm run dev
   - **Propuesta B**: lista compacta al estilo de la Opción 5 de 4m (sin semáforo ni tag Formadora): una fila por directora con "SNR | Hija de…", nombre, "Nueva" y cuadrante. Al tocar la fila se despliega el detalle, sin "Ver avance" aparte; dentro está "Entrar como".
 
 - **Buscar** por nombre o código: la lista se filtra al escribir.
-- **Segmentos** (ND < 2 años, Cuadrante D, Proyectan Líd. Poderosa): se combinan y la lista muestra la intersección. El tooltip de cada chip explica el criterio.
+- **Segmentos** (ND < 2 años, Cuadrante D, Proyectan Líd. Poderosa): chips choice de FrYDA, excluyentes: se elige uno a la vez y se quita con "Limpiar todo". El tooltip de cada chip explica el criterio.
 - **Filtrar**: hoja inferior con Status, Cuadrante, Enganche PAR y Líder Poderosa. Se aplican al confirmar y el botón dice cuántas quedan. Los filtros aplicados se quitan desde su chip.
 - **Card** (Figma "Segmentador BDM"): "SNR | Hija de…" (con "Nueva" si aplica), el **nombre subrayado** (al tocarlo se entra a su vista, impostación) y las acciones **Contactar** (WhatsApp), llamar y copiar código (solo copiar funciona en la demo). **Ver avance** despliega (una a la vez) Enganche PAR de la campaña, Líd. Poderosa, PPed y MRM, y las Medallas de Gestión de GP y de Liderazgo (medalla que proyecta al cierre del año según las campañas cumplidas: Oro 13, Plata 11, Bronce 9 de 13).
 - **Entrar como**: vista de solo lectura con la barra de impostación. Al salir, la lista vuelve igual (scroll y card abierta).

@@ -21,7 +21,7 @@ interface Props {
 /**
  * Mis Directoras de la BDM: segmentador de las directoras de su coordinación, según el Figma
  * "Segmentador BDM" y con los componentes oficiales de FrYDA: cabecera (Button link "Regresar" + corte,
- * título con la ilustración del Figma, Searchbar + Button "Filtrar"), fila de Chips filter sobre el
+ * título con la ilustración del Figma, Searchbar + Button "Filtrar"), fila de Chips choice (excluyentes) sobre el
  * lienzo y la lista de Cards Business desplegables. Una sola card abierta a la vez.
  */
 export function MisDirectoras({ dir, abierta, setAbierta, onVerComo, onRegresar, avisar }: Props) {
@@ -32,12 +32,12 @@ export function MisDirectoras({ dir, abierta, setAbierta, onVerComo, onRegresar,
   const propuesta = usePropuesta()
   const Item = propuesta === 'B' ? FilaDirectora : CardDirectora
 
-  // Si se llega con un segmento activo (desde el Inicio), la fila de chips lo muestra completo.
+  // Al elegir un segmento, la fila de chips lo deja a la vista completo.
   useEffect(() => {
     const fila = filaSegmentos.current
     const chip = fila?.querySelector<HTMLElement>('fry-chip[checked]')
     if (fila && chip) fila.scrollTo({ left: chip.offsetLeft - fila.offsetLeft - 24, behavior: 'smooth' })
-  }, [dir.segmentos])
+  }, [dir.segmento])
 
   return (
     <main className="pantalla">
@@ -86,9 +86,10 @@ export function MisDirectoras({ dir, abierta, setAbierta, onVerComo, onRegresar,
         <Vacio titulo="Aún no tienes directoras en tu coordinación" texto="Cuando te asignen directoras, aparecerán aquí. Los datos se actualizan cada hora." />
       ) : (
         <section className="resultados" aria-label="Directoras">
-          <div className="segmentos" role="group" aria-label="Segmentos" ref={filaSegmentos}>
+          {/* Chips choice de FrYDA: un mismo name los hace excluyentes (solo un segmento a la vez). */}
+          <div className="segmentos" role="radiogroup" aria-label="Segmentos" ref={filaSegmentos}>
             {SEGMENTOS.map((s) => (
-              <FryChip key={s.id} type="filter" size="small" label={s.etiqueta} title={s.definicion} checked={dir.segmentos.includes(s.id)} onFryChange={() => dir.alternarSegmento(s.id)} />
+              <FryChip key={s.id} type="choice" name="segmento" value={s.id} size="small" label={s.etiqueta} title={s.definicion} checked={dir.segmento === s.id} onFryChange={() => dir.elegirSegmento(s.id)} />
             ))}
           </div>
 
@@ -115,7 +116,7 @@ export function MisDirectoras({ dir, abierta, setAbierta, onVerComo, onRegresar,
           {n === 0 ? (
             <Vacio
               titulo="No hay directoras con esta combinación"
-              texto={dir.segmentos.length > 1 ? 'Ninguna cumple todos los segmentos a la vez. Prueba quitando uno.' : 'Prueba con otro nombre o quita algún filtro.'}
+              texto="Prueba con otro nombre o quita algún filtro."
               accion={<FryButton text="Limpiar todo" hierarchy="secondary" size="medium" onFryClick={dir.limpiarTodo} />}
             />
           ) : (
@@ -187,7 +188,7 @@ function HojaFiltros({ dir, onCerrar }: { dir: Directorio; onCerrar: () => void 
           </div>
         </fieldset>
       ))}
-      <p className="caption-book texto-sutil">Se suman a los segmentos. Dentro de un mismo grupo basta con cumplir una opción.</p>
+      <p className="caption-book texto-sutil">Se suman al segmento elegido. Dentro de un mismo grupo basta con cumplir una opción.</p>
     </HojaInferior>
   )
 }
