@@ -82,30 +82,71 @@ button {
 .cabecera {
   display: flex;
   flex-direction: column;
-  gap: var(--space-s);
-  padding: var(--space-2xl) var(--space-3xl) var(--space-2xl);
+  gap: var(--space-2xl);
+  padding: var(--space-3xl) var(--space-3xl) var(--space-xl);
   background: var(--surface-informative-subtle);
 }
 
+.cabecera__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xl);
+}
+
+/* Button link de FrYDA con ícono a la izquierda: vuelve al Inicio */
+.regresar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-m);
+  color: var(--content-action-link);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: var(--weight-demi);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.regresar:hover {
+  color: var(--content-action-link-hover);
+}
+
 .cabecera__corte {
-  color: var(--content-neutral-subtle);
-  margin-bottom: var(--space-s);
+  color: var(--content-neutral-base);
+}
+
+.cabecera__encabezado {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.cabecera__texto {
+  flex: 1;
+  min-width: 0;
 }
 
 .cabecera__descripcion {
-  color: var(--content-neutral-base);
+  color: var(--content-neutral-strong);
+}
+
+.cabecera__ilustracion {
+  flex: none;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
 }
 
 .cabecera__busqueda {
   display: flex;
   gap: var(--space-m);
-  margin-top: var(--space-xl);
 }
 
+/* Fila de segmentos: sobre el lienzo, debajo de la cabecera (Figma); se desplaza en horizontal */
 .segmentos {
   display: flex;
   gap: var(--space-m);
-  margin: var(--space-xl) calc(-1 * var(--space-3xl)) 0;
+  margin: 0 calc(-1 * var(--space-3xl));
   padding: 0 var(--space-3xl) var(--space-xs);
   overflow-x: auto;
   scrollbar-width: none;
@@ -120,7 +161,6 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-m) var(--space-xl);
-  margin-top: var(--space-xl);
 }
 
 /* ---------- Searchbar ---------- */
@@ -372,7 +412,19 @@ button {
 
 /* ---------- Resultados ---------- */
 .resultados {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xl);
   padding: var(--space-2xl) var(--space-3xl) var(--space-3xl);
+}
+
+.resultados > .segmentos + .lista {
+  margin-top: 0;
+}
+
+.aplicados,
+.resultados__contador {
+  margin-top: calc(-1 * var(--space-xl));
 }
 
 .resultados__contador {
@@ -381,7 +433,6 @@ button {
   justify-content: space-between;
   gap: var(--space-xl);
   min-height: 24px;
-  margin-bottom: var(--space-xl);
 }
 
 .lista {
@@ -407,7 +458,19 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--space-xl);
-  padding: var(--space-3xl) var(--space-3xl) var(--space-2xl);
+  padding: var(--space-2xl);
+}
+
+/* Acciones: Contactar ocupa el ancho libre; llamar y copiar son Button Icon de 40 px */
+.card__acciones {
+  display: flex;
+  gap: var(--space-m);
+  margin-top: var(--space-s);
+}
+
+.card__acciones .boton {
+  flex: 1;
+  min-width: 0;
 }
 
 .card__nivel {
@@ -446,7 +509,6 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-xl);
-  margin-top: calc(-1 * var(--space-s));
 }
 
 /* ---------- Propuesta B · fila compacta desplegable ---------- */
@@ -501,6 +563,10 @@ button {
   border-top: var(--border-s) solid var(--border-neutral-subtle);
 }
 
+.fila__interior .card__acciones {
+  margin-top: 0;
+}
+
 /* Banner de FrYDA: borde izquierdo de 4 px y texto Demi */
 .banner {
   padding: var(--space-m) var(--space-xl);
@@ -514,12 +580,11 @@ button {
 
 /* Accordion "Ver avance" */
 .card__acordeon {
-  width: calc(100% - 2 * var(--space-2xl));
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0 var(--space-2xl);
-  padding: var(--space-2xl) var(--space-s);
+  padding: var(--space-2xl);
   border-top: var(--border-s) solid var(--border-neutral-subtle);
   text-align: left;
 }
@@ -554,82 +619,43 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xl);
-  margin: 0 var(--space-2xl);
-  padding: 0 var(--space-s) var(--space-3xl);
+  padding: 0 var(--space-2xl) var(--space-2xl);
 }
 
-.card__datos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-xl);
-}
-
-.card__datos > div,
-.resumen > div {
+/* Lista "Dato: valor" del avance, con ícono sólido de 16 px alineado a la primera línea */
+.avance {
   display: flex;
   flex-direction: column;
-  gap: var(--space-s);
+  gap: var(--space-m);
 }
 
-.card__datos dt,
-.resumen dt {
-  color: var(--content-neutral-base);
-}
-
-.card__estrellas {
+.avance__item {
   display: flex;
-  gap: var(--space-xs);
-  padding-top: var(--space-xs);
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 var(--space-s);
 }
 
-.estrella {
-  fill: var(--border-neutral-subtle);
+.avance__icono {
+  flex: none;
+  margin-top: 2px;
 }
 
-.estrella--llena {
-  fill: var(--content-action-ghost);
-}
+.avance__icono--estrella { color: var(--content-action-ghost); }
+.avance__icono--trofeo { color: var(--tag-warning-border); }
+.avance__icono--ok { color: var(--progress-success); }
+.avance__icono--no { color: var(--tag-danger-border); }
 
-.poderosa--proyecta { color: var(--progress-success); }
-.poderosa--en-camino { color: var(--tag-warning-content); }
-.poderosa--no-proyecta { color: var(--content-neutral-base); }
-
-.card__medallas {
-  padding: var(--space-2xl);
-  border-radius: var(--radius-l);
-  background: var(--surface-informative-subtle);
-}
-
-.card__medallas ul {
+.avance__medallas {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
-  margin-top: var(--space-xl);
+  gap: var(--space-m);
+  padding-top: var(--space-2xl);
+  border-top: var(--border-s) solid var(--border-neutral-subtle);
 }
 
 .card__ayuda {
   color: var(--content-neutral-subtle);
-}
-
-.medalla {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-}
-
-.medalla__fila {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-m);
-}
-
-.medalla__etiqueta {
-  color: var(--content-neutral-base);
-}
-
-.medalla__fila .badge {
-  flex: none;
 }
 
 /* ---------- Business Progress bar ---------- */
@@ -1218,5 +1244,8 @@ button {
 
 .pie__enlaces {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2xl) var(--space-3xl);
+  font-weight: var(--weight-demi);
 }

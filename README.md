@@ -13,15 +13,16 @@ npm run dev
 
 ## Qué se puede probar
 
+- **Cabecera de Mis Directoras**: "Regresar" al Inicio, corte (C13 - S2), título con ilustración 3D (sustituta: el Figma usa `medal-01`, pendiente de reemplazar en `src/assets/mis-directoras/directoras.png`), buscador y Filtrar. Pie de página FrYDA en todas las pantallas.
 - **Inicio de la BDM**: el mismo home de la demo [4m-propuestas](https://github.com/cielaramirez/4m-propuestas) con el perfil BDM: saludo con la campaña, accesos rápidos, "Mi Campaña" con las cifras de su coordinación y pie de página.
 - **Menú hamburguesa** (como en 4m-propuestas): elige entre las dos propuestas de Mis Directoras y abre Mis Directoras con la elegida. La elección se recuerda; también se puede fijar con `?propuesta=a` o `?propuesta=b` en la URL.
   - **Propuesta A**: cards con "SNR | Hija de…", nombre subrayado y "Ver avance" desplegable.
   - **Propuesta B**: lista compacta al estilo de la Opción 5 de 4m (sin semáforo ni tag Formadora): una fila por directora con "SNR | Hija de…", nombre, "Nueva" y cuadrante. Al tocar la fila se despliega el detalle, sin "Ver avance" aparte; dentro está "Entrar como".
 
 - **Buscar** por nombre o código: la lista se filtra al escribir.
-- **Segmentos** (Nuevas Directoras < 2 años, Cuadrante D, Potenciales Formadoras): se combinan y la lista muestra la intersección. El número de cada chip anticipa cuántas quedan.
+- **Segmentos** (ND < 2 años, Cuadrante D, Proyectan Líd. Poderosa): se combinan y la lista muestra la intersección. El tooltip de cada chip explica el criterio.
 - **Filtrar**: hoja inferior con Status, Cuadrante, Enganche PAR y Líder Poderosa. Se aplican al confirmar y el botón dice cuántas quedan. Los filtros aplicados se quitan desde su chip.
-- **Card** (formato de la documentación BDM): "SNR | Hija de…" (con "Nueva" si aplica) y el **nombre subrayado**: al tocarlo se entra a su vista (impostación). **Ver avance** despliega (una a la vez) Enganche PAR, Líder Poderosa y las Medallas de Gestión de Grupo Personal y de Liderazgo (medalla que proyecta al cierre del año según las campañas cumplidas: Oro 13, Plata 11, Bronce 9 de 13).
+- **Card** (Figma "Segmentador BDM"): "SNR | Hija de…" (con "Nueva" si aplica), el **nombre subrayado** (al tocarlo se entra a su vista, impostación) y las acciones **Contactar** (WhatsApp), llamar y copiar código (solo copiar funciona en la demo). **Ver avance** despliega (una a la vez) Enganche PAR de la campaña, Líd. Poderosa, PPed y MRM, y las Medallas de Gestión de GP y de Liderazgo (medalla que proyecta al cierre del año según las campañas cumplidas: Oro 13, Plata 11, Bronce 9 de 13).
 - **Entrar como**: vista de solo lectura con la barra de impostación. Al salir, la lista vuelve igual (scroll y card abierta).
 - Estado sin directoras: agregar `?estado=sin-directoras` a la URL.
 

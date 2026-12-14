@@ -1,7 +1,7 @@
 // Directoras de la coordinación de la BDM. Datos de ejemplo: nombres, códigos y montos inventados.
 
 export type EstadoPoderosa = 'proyecta' | 'en-camino' | 'no-proyecta'
-export type SegmentoId = 'nueva' | 'cuadranteD' | 'formadora'
+export type SegmentoId = 'nueva' | 'cuadranteD' | 'poderosa'
 
 export interface Directora {
   nombre: string
@@ -34,12 +34,12 @@ export const BDM = { nombre: 'Allison', apellido: 'Paredes', coordinacion: 'Coor
 
 /**
  * Los 3 segmentos de la metodología, al mismo nivel y combinables por intersección.
- * Etiquetas tal como las define el documento de la metodología.
+ * Etiquetas cortas como en el Figma (ND = Nueva Directora); la definición completa va en el tooltip.
  */
 export const SEGMENTOS: { id: SegmentoId; etiqueta: string; definicion: string; cumple: (d: Directora) => boolean }[] = [
-  { id: 'nueva', etiqueta: 'Nuevas Directoras < 2 años', definicion: 'Menos de 2 años como directora', cumple: (d) => d.nueva },
+  { id: 'nueva', etiqueta: 'ND < 2 años', definicion: 'Nuevas Directoras: menos de 2 años como directora', cumple: (d) => d.nueva },
   { id: 'cuadranteD', etiqueta: 'Cuadrante D', definicion: 'Le faltan MRM y primeros pedidos', cumple: (d) => d.cuadrante === 'D' },
-  { id: 'formadora', etiqueta: 'Potenciales Formadoras', definicion: 'Potencial para formar nuevas directoras', cumple: (d) => d.potencialFormadora },
+  { id: 'poderosa', etiqueta: 'Proyectan Líd. Poderosa', definicion: 'Proyectan ser Líder Poderosa este año', cumple: (d) => d.liderPoderosa === 'proyecta' },
 ]
 
 export const TEXTO_PODEROSA: Record<EstadoPoderosa, string> = {

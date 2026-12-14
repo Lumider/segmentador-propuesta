@@ -10,3 +10,9 @@ export function corte(fecha = new Date()): string {
   const { campana, semana } = campanaDe(fecha)
   return `C${campana} - S${semana} | Actualizado 09:30 a.m.`
 }
+
+/** Corte breve, como en la cabecera de Mis Directoras del Figma: "C13 - S2". */
+export function corteBreve(fecha = new Date()): string {
+  const { campana, semana } = campanaDe(fecha)
+  return `C${campana} - S${semana}`
+}

@@ -8,6 +8,7 @@ export function Boton({
   tamano = 'large',
   ancho = false,
   icono,
+  iconoAntes = false,
   onClick,
 }: {
   texto: string
@@ -15,12 +16,16 @@ export function Boton({
   tamano?: 'large' | 'medium'
   ancho?: boolean
   icono?: NombreIcono
+  /** El ícono va a la izquierda del texto (icon left del Button de FrYDA). */
+  iconoAntes?: boolean
   onClick?: () => void
 }) {
+  const svg = icono && <Icono nombre={icono} tamano={tamano === 'large' ? 20 : 18} />
   return (
     <button type="button" className={`boton boton--${jerarquia} boton--${tamano} ${ancho ? 'boton--ancho' : ''}`} onClick={onClick}>
+      {iconoAntes && svg}
       <span>{texto}</span>
-      {icono && <Icono nombre={icono} tamano={tamano === 'large' ? 20 : 18} />}
+      {!iconoAntes && svg}
     </button>
   )
 }

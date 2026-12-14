@@ -12,7 +12,7 @@ import indActivas from '../assets/inicio/ind-activas.png'
 import indDeuda from '../assets/inicio/ind-deuda.png'
 import indCredito from '../assets/inicio/ind-credito.png'
 import chevron from '../assets/inicio/chevron-right.svg'
-import isotipo from '../assets/inicio/isotipo.svg'
+import { Pie } from '../components/Pie'
 
 interface Props {
   avisar: (texto: string) => void
@@ -86,15 +86,7 @@ export function Inicio({ avisar }: Props) {
         </ul>
       </section>
 
-      <footer className="pie">
-        <img src={isotipo} alt="" width={24} height={24} />
-        <p>UNIQUE S.A.&nbsp;&nbsp;|&nbsp;&nbsp;20100102413</p>
-        <p className="pie__enlaces">
-          <u>Política de Privacidad</u>
-          <u>Términos de servicio</u>
-        </p>
-        <p>©2026 Yanbal&nbsp;&nbsp;|&nbsp;&nbsp;Versión v1.0</p>
-      </footer>
+      <Pie />
     </main>
   )
 }

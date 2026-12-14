@@ -68,6 +68,8 @@ export function App() {
                 scrollLista.current = window.scrollY
                 ir(`/como/${codigo}`)
               }}
+              onRegresar={() => ir('/')}
+              avisar={avisar}
             />
           )}
         </>
