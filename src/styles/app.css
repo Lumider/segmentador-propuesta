@@ -212,12 +212,12 @@ button {
   min-width: 0;
 }
 
-/* Panel que despliega el Accordion "Ver avance" */
+/* Panel que despliega el Accordion "Ver avance". Sin padding propio: el contenido del
+   Accordion de FrYDA ya trae 0 16px 16px, alineado con su header. */
 .card__panel {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xl);
-  padding: 0 var(--space-2xl) var(--space-2xl);
 }
 
 .card__nivel {
